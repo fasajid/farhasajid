@@ -34,6 +34,23 @@ function useCurrent(ids: string[]) {
 }
 const SECTIONS = ['about', 'work', 'contact']
 
+/* the email, as a taped address label: easy to read, one tap to write, one tap to copy */
+function MailLabel() {
+  const [copied, setCopied] = useState(false)
+  const [user, domain] = person.email.split('@')
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(person.email); setCopied(true); setTimeout(() => setCopied(false), 1800) } catch { /* no clipboard: the link still works */ }
+  }
+  return (
+    <div className="c-label">
+      <span className="c-label-to" aria-hidden="true">write to me at</span>
+      <a className="c-mail" href={`mailto:${person.email}`}>{user}<span className="c-at">@</span><wbr />{domain}</a>
+      <button type="button" className="c-copy" onClick={copy}>{copied ? 'Copied ✓' : 'Copy email'}</button>
+      <span className="sr-only" aria-live="polite">{copied ? 'Email copied' : ''}</span>
+    </div>
+  )
+}
+
 export default function App() {
   const cur = useCurrent(SECTIONS)
   // arriving at a section from another page (index.html#contact): the browser looks for it before it exists
@@ -104,14 +121,17 @@ export default function App() {
           <div className="c-text">
           <h2 id="contact-title" className="sec-title"><span>Ready when you are.</span></h2>
           <p className="c-open">{person.openTo}</p>
-          <a className="c-mail" href={`mailto:${person.email}`}>{person.email.split('@')[0]}@<wbr />{person.email.split('@')[1]}</a>
+          <MailLabel />
           <ul className="c-links">
             <li><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href={person.github} target="_blank" rel="noopener">GitHub</a></li>
             <li><a href={person.resume} target="_blank" rel="noopener">Résumé<span className="sr-only"> (PDF, opens in a new tab)</span></a></li>
           </ul>
           </div>
-          <img className="c-bag" src={`${import.meta.env.BASE_URL}art/tote-cut-640.webp`} width={1100} height={1130} alt="" loading="lazy" decoding="async" />
+          {/* the keys from the bag, left out on the page */}
+          <div className="c-art" aria-hidden="true">
+            <img className="c-keys" src={`${import.meta.env.BASE_URL}art/keys-760.webp`} srcSet={`${import.meta.env.BASE_URL}art/keys-420.webp 420w, ${import.meta.env.BASE_URL}art/keys-760.webp 760w`} sizes="(max-width:860px) 55vw, 260px" width={960} height={871} alt="" loading="lazy" decoding="async" />
+          </div>
         </section>
       </main>
 

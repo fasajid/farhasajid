@@ -102,21 +102,21 @@ html[data-stuck] .nav::after{opacity:1}
 .stk-t b{font:700 7cqw/1.15 var(--text);letter-spacing:-.01em;text-wrap:balance}
 .stk-w{font-size:5cqw;line-height:1.3;text-wrap:balance}
 /* the cap: the label on the cap's band, the rest on the banner */
-.stk-cap{width:min(100%,19rem)}
+.stk-cap{width:min(100%,14.5rem)}
 .stk-cap .stk-t{inset:36% 10% 3% 10%;align-items:center;text-align:center}
 .stk-cap .stk-l{position:absolute;top:10%;font-size:5.4cqw}
 .stk-cap .stk-t b{margin-top:22%;font-size:7.4cqw}
 /* the browser: everything in the window, under the bar */
-.stk-browser{--r:3deg;width:min(100%,24rem)}
+.stk-browser{--r:3deg;width:min(100%,18.5rem)}
 .stk-browser .stk-t{left:6.5%;right:8%;top:21%;bottom:15%;gap:.3em}
 .stk-browser .stk-t b{font-size:6.4cqw}.stk-browser .stk-l{font-size:5cqw}.stk-browser .stk-w{font-size:4.4cqw;max-width:78%}
 /* the certificate: inside its border, clear of the seal */
-.stk-cert{--r:-3deg;width:min(100%,21rem)}
+.stk-cert{--r:-3deg;width:min(100%,16rem)}
 .stk-cert .stk-t{left:10%;right:25%;top:10%;bottom:27%;gap:.25em}
-.stk-cert .stk-t b{font-size:7cqw}.stk-cert .stk-l{font-size:5.4cqw;color:#2a7f3f}.stk-cert .stk-w{font-size:5cqw}
+.stk-cert .stk-t b{font-size:7cqw}.stk-cert .stk-l{font-size:5.4cqw;color:#3561C7}.stk-cert .stk-w{font-size:5cqw}
 @media (prefers-reduced-motion:no-preference){.stk:hover{rotate:0deg;scale:1.05}}
-@media (max-width:860px){.stickers ul{grid-template-columns:repeat(2,minmax(0,1fr))}.stk-cert{grid-column:1/-1;width:min(60%,20rem)}}
-@media (max-width:560px){.stickers ul{grid-template-columns:1fr;gap:2rem}.stk-cap{width:min(78%,16rem)}.stk-browser{width:min(100%,21rem)}.stk-cert{width:min(90%,19rem)}}
+@media (max-width:860px){.stickers ul{grid-template-columns:repeat(2,minmax(0,1fr))}.stk-cert{grid-column:1/-1;width:min(50%,15rem)}}
+@media (max-width:560px){.stickers ul{grid-template-columns:1fr;gap:2rem}.stk-cap{width:min(70%,13.5rem)}.stk-browser{width:min(88%,17.5rem)}.stk-cert{width:min(80%,15.5rem)}}
 .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:calc(var(--u) * 2.8)}
 .btn{display:inline-flex;align-items:center;gap:.6em;padding:.85em 1.4em;border-radius:12px 14px 12px 15px;background:var(--ink);color:var(--paper);text-decoration:none;
   font:600 max(15px,calc(var(--u) * 1.4))/1 var(--text);box-shadow:0 2px 0 rgba(27,26,23,.25),0 10px 18px -10px rgba(27,26,23,.6);transition:translate .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s}
@@ -285,10 +285,24 @@ html[data-stuck] .nav::after{opacity:1}
 /* ---------------------------------------------------------------- contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:2rem clamp(2rem,6vw,6rem);min-height:calc(100svh - 140px);
   padding:clamp(3rem,7vw,6rem) max(var(--gutter),6vw);padding-left:max(var(--gutter),calc(var(--margin) + 2rem));border-top:1.5px dashed rgba(27,26,23,.25)}
-.c-bag{width:clamp(220px,27vw,420px);mix-blend-mode:multiply;rotate:3deg}
-@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr);min-height:0}.c-bag{width:min(68vw,320px);justify-self:center}}
+.c-art{width:clamp(180px,18vw,260px)}
+.c-art img{display:block;width:100%;height:auto;mix-blend-mode:multiply;filter:drop-shadow(2px 5px 4px rgba(50,34,18,.22))}
+.c-keys{rotate:-12deg}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr);min-height:0}.c-art{width:min(52vw,210px);justify-self:center}}
 .c-open{margin:0 0 1rem;font:400 1.4rem/1.3 var(--hand);color:var(--ink-2)}
-.c-mail{font:400 clamp(1.45rem,4.5vw,3.4rem)/1.15 var(--mark);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.c-label{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:.5rem;max-width:100%;margin-top:.6rem;padding:1.5rem clamp(1.2rem,3vw,2rem) 1.3rem;
+  background:#FFFDF8;border:1.5px solid rgba(27,26,23,.18);border-radius:6px;rotate:-1deg;
+  background-image:repeating-linear-gradient(180deg,transparent 0 calc(2.6rem - 1px),rgba(217,67,59,.14) calc(2.6rem - 1px) 2.6rem);
+  box-shadow:0 1px 1px rgba(40,30,20,.12),0 14px 22px -14px rgba(40,30,20,.4)}
+.c-label::before{content:"";position:absolute;left:50%;top:-11px;width:90px;height:22px;margin-left:-45px;rotate:2deg;background:var(--tape)}
+.c-label-to{font:400 1.3rem/1 var(--script);color:var(--ink-2)}
+.c-mail{font:600 clamp(1.3rem,3.2vw,2.3rem)/1.2 var(--text);letter-spacing:-.01em;color:var(--ink);text-decoration:underline 2.5px #D9433B;text-underline-offset:7px;overflow-wrap:anywhere}
+.c-mail:hover{text-decoration-thickness:4px}
+.c-at{color:#D9433B;padding:0 .04em}
+.c-copy{margin-top:.4rem;padding:.4rem .8rem;border:1.5px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);font:400 1.05rem/1 var(--hand);cursor:pointer;transition:background .2s,translate .2s}
+.c-copy:hover{background:#FFE58A}
+.c-copy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.c-copy:hover{translate:0 -1px}}
 .c-links{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:1.6rem}
 .c-links a{font:400 1.4rem/1 var(--hand);text-underline-offset:4px}
 .foot{display:flex;justify-content:space-between;gap:1rem;padding:1.4rem var(--gutter);padding-left:max(var(--gutter),calc(var(--margin) + 2rem));border-top:1.5px solid rgba(27,26,23,.14);font:400 1.1rem/1 var(--hand);color:var(--ink-2)}
