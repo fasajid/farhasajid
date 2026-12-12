@@ -3,6 +3,7 @@
 .pj-kind{margin:1.2rem 0 0!important;font:400 1.25rem/1 var(--hand);color:var(--ink-2)}
 .pj-hero h1{margin:.5rem 0 .3rem;font:400 clamp(2.4rem,5.6vw,4.4rem)/1.45 var(--script)}
 .pj-hero .cs-lead{max-width:30em}
+.pj-note{display:inline-block;margin:1.2rem 0 0!important;padding:.55rem .9rem;max-width:34em;background:#FFF3B0;border-left:4px solid #E0B300;font-size:.98rem;line-height:1.45;rotate:-.4deg;box-shadow:0 1px 2px rgba(27,26,23,.12)}
 .pj .cs-facts dd{text-wrap:balance}
 /* the clip, in a browser window taped to the page */
 .pj-clip{margin:clamp(2.2rem,5vw,4rem) var(--end) 0 var(--pad)}

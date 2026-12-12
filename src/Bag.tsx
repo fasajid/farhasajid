@@ -29,7 +29,6 @@ const PLACES: Record<string, Place> = {
   'item-10': { d: { x: 69, y: 61, r: 5 }, m: { x: 5, y: 264, r: 5 } },     // sunglasses
   'item-8': { d: { x: 99.5, y: 37, r: 5 }, m: { x: 77, y: 150, r: 4 } },       // makeup
   'item-12': { d: { x: 88, y: 52, r: -4 }, m: { x: 60, y: 260, r: -4 } },     // phone
-  'item-13': { d: { x: 52.5, y: 72, r: 9 }, m: { x: 39, y: 292, r: 6 } },     // photobooth picture
   biz: { d: { x: 5, y: 67.5, r: -6 }, m: { x: 14, y: 336, r: -4 } },
 }
 
@@ -67,7 +66,7 @@ const mouthAt = (bag: HTMLElement, d: V, deg: number, s = 1): V => {
   return { x: c.x + d.x + m.x, y: c.y + d.y + m.y }
 }
 /* the order things tumble out: a couple of light things slip out first, the heavy ones follow with a thud */
-const SPILL = ['item-2', 'item-4', 'item-5', 'item-13', 'item-11', 'item-8', 'item-3', 'item-10', 'item-1', 'item-7', 'item-6', 'item-12', 'biz']
+const SPILL = ['item-2', 'item-4', 'item-5', 'item-11', 'item-8', 'item-3', 'item-10', 'item-1', 'item-7', 'item-6', 'item-12', 'biz']
 /* a steady "random" number for each thing, so it is loose but the same every time */
 const jit = (i: number, k: number) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v) }
 

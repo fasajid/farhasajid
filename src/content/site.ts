@@ -40,7 +40,7 @@ export const person = {
 /** study: the project's own page (project.html). Facts from the project's public repo and live page:
     outcome: the one line under the title; facts: role, when (month of Farha's commits), built with, context;
     flow: what the looping clip ({slug}-flow.webm in public/clips) shows; does: what it does, each a fact from the code. */
-export type Study = { outcome: string; facts: { role: string; when: string; built: string; context: string }; flow: string; does: string[] }
+export type Study = { outcome: string; facts: { role: string; when: string; built: string; context: string }; flow: string; does: string[]; note?: string }
 export type Track = 'ux' | 'code'
 export type Project = { slug: string; title: string; kind: string; summary: string; role?: string; skills?: string[]
   outcome?: string; highlight?: string; line?: string; stat?: { from: string; to: string; label: string }; soon?: string; thumb?: string; live?: string; repo?: string; caseStudy?: string
@@ -94,6 +94,8 @@ export const projects: Project[] = [
     study: { outcome: 'An AI beauty advisor that builds a personal routine from real L’Oréal products, in five languages.',
       facts: { role: 'UX/UI design + front-end', when: 'November 2026', built: 'HTML, CSS, JavaScript, OpenAI API through a Cloudflare Worker', context: 'Global Career Accelerator' },
       flow: 'Picking products, then switching to Arabic: the whole page turns right to left.',
+      // the OpenAI project behind the demo's Worker was archived by the program's organization (Dec 2026): Farha chose to say so
+      note: 'The AI routine is offline for now. Browsing, picking products and switching languages all still work.',
       does: ['Browse 35 real L’Oréal products across nine categories, with search.', 'Pick the ones you use; your picks are saved in the browser, so they’re still there next visit.', 'Generate a routine from those products, then ask the advisor follow-up questions about it.', 'Read it all in English, French, Spanish, Arabic or Persian. Arabic and Persian lay out right to left.'] } },
   // from the résumé (Global Career Accelerator | Intel Sustainability Experiences)
   { slug: 'intel-timeline', tint: '#2E9C93', tracks: ['code'], title: 'Intel Sustainability Timeline', kind: 'Front-end · responsive web', status: 'live',
@@ -164,7 +166,6 @@ export const items: Item[] = [
   { id: 'item-6', caption: 'camera', art: 'camera', w: 974, h: 852, scale: 1.4, weight: 1, note: 'Photography and visual storytelling.', fx: 'flash' },
   { id: 'item-10', caption: 'sunglasses', art: 'sunglasses', w: 1297, h: 941, scale: 1.2, weight: 0.35, note: 'Exploring different perspectives.', fx: 'glint' },
   { id: 'item-4', caption: 'pen', art: 'pen', w: 1163, h: 607, scale: 1.3, weight: 0.2, note: 'Sketching, experimenting, and iterating.' },
-  { id: 'item-13', caption: 'photobooth picture', placeholder: true, scale: 0.5, phoneScale: 0.58, weight: 0.05, note: 'Family, joy, and human connection.' },
 ]
 /* the strawberry charm on the bag: a small easter egg */
 export const charmNote = 'A little pocket of joy.'

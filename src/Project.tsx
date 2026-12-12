@@ -46,6 +46,7 @@ export default function Project({ slug }: { slug: string }) {
             {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
             {p.repo && <a className="btn-quiet" href={p.repo} target="_blank" rel="noopener">See the code on GitHub<span className="sr-only"> (opens in a new tab)</span></a>}
           </div>
+          {s.note && <p className="pj-note"><span aria-hidden="true">✎ </span>{s.note}</p>}
         </header>
 
         <dl className="cs-facts">
