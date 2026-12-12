@@ -1,0 +1,22 @@
+/* project pages: the Ascend page's sketchbook, with the project's own color (--tint) as the accent */
+.pj-hero{padding:clamp(1.2rem,3vw,2.5rem) var(--end) clamp(1.6rem,3vw,2.6rem) var(--pad);max-width:62rem}
+.pj-kind{margin:1.2rem 0 0!important;font:400 1.25rem/1 var(--hand);color:var(--ink-2)}
+.pj-hero h1{margin:.5rem 0 .3rem;font:400 clamp(2.4rem,5.6vw,4.4rem)/1.45 var(--script)}
+.pj-hero .cs-lead{max-width:30em}
+.pj .cs-facts dd{text-wrap:balance}
+/* the clip, in a browser window taped to the page */
+.pj-clip{margin:clamp(2.2rem,5vw,4rem) var(--end) 0 var(--pad)}
+.pj-window{position:relative;max-width:1100px;margin:0 auto;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;rotate:-.6deg;
+  box-shadow:0 2px 0 rgba(27,26,23,.12),0 26px 40px -22px rgba(30,28,25,.55)}
+.pj-window::before{content:"";position:absolute;z-index:2;left:50%;top:-12px;width:110px;height:26px;margin-left:-55px;rotate:3deg;background:var(--tape)}
+.pj-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--tint) 35%,#fff)}
+.pj-bar i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
+.pj-bar i:nth-child(1){background:#FF6B8B}.pj-bar i:nth-child(2){background:#FFD23F}.pj-bar i:nth-child(3){background:#6FD66F}
+.pj-bar span{flex:1;margin-left:10px;padding:3px 12px;border-radius:99px;background:#fff;border:1.5px solid rgba(27,26,23,.25);font-size:.82rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26rem}
+.pj-window video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#f4f2ec}
+.pj-clip figcaption{max-width:1100px;margin:1rem auto 0;font:400 1.25rem/1.35 var(--hand);color:var(--ink-2);text-align:center}
+.pj-does ol{max-width:44rem;margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:1.1rem}
+.pj-does li{counter-increment:d;position:relative;padding-left:3.2rem;font-size:1.12rem;line-height:1.5}
+.pj-does li::before{content:counter(d);position:absolute;left:0;top:-.1rem;width:2.1rem;height:2.1rem;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--tint);font:400 1.05rem/1 var(--mark)}
+.pj-again{margin-top:2rem}
+@media (max-width:760px){.pj .cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-window{rotate:none}.pj-bar span{display:none}}

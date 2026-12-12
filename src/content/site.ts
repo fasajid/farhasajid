@@ -12,7 +12,7 @@ export const person = {
   openTo: 'Open to UX/UI internships, product roles and freelance',  // Farha's wording, 2026-12-11; the start date shows as a calendar page in the intro
   startMonth: 'Jan', startYear: '2027',
   // DRAFT for Farha to confirm: the point of view comes from the Ascend problem statement, in her words there
-  positioning: 'I’m Farha, a UX/UI designer who also writes the code. Good design tells people what to do next.',
+  positioning: 'I’m Farha, a UX/UI designer, who believes good design tells people what to do next.',
   // from the résumé: Education, and Work Experience (MIST Atlanta Oct 2025–Oct 2026; Global Career Accelerator × Intel Jul–Oct 2026)
   // shown as stickers under the intro (shape: what it's drawn as, in Stickers.tsx); from the résumé (Education), and Farha's own edits (2026-12-11: MIST note removed, L’Oréal in place of Intel)
   notes: [
@@ -37,12 +37,17 @@ export const person = {
       main: its place among the main projects (1 first); without it, it is listed under "More projects".
     tint: the color behind its picture, taken from the project itself.
     ready: false keeps a project here but off the page until it can be published. */
+/** study: the project's own page (project.html). Facts from the project's public repo and live page:
+    outcome: the one line under the title; facts: role, when (month of Farha's commits), built with, context;
+    flow: what the looping clip ({slug}-flow.webm in public/clips) shows; does: what it does, each a fact from the code. */
+export type Study = { outcome: string; facts: { role: string; when: string; built: string; context: string }; flow: string; does: string[] }
 export type Track = 'ux' | 'code'
 export type Project = { slug: string; title: string; kind: string; summary: string; role?: string; skills?: string[]
   outcome?: string; highlight?: string; line?: string; stat?: { from: string; to: string; label: string }; soon?: string; thumb?: string; live?: string; repo?: string; caseStudy?: string
   plaque?: { role: string; line: string; note: string }
   card?: { context: string; year: string; outcome: string; metric?: string }; clip?: string; main?: number
   tint: string; problem?: string; brief?: string; solution?: string
+  study?: Study
   tracks: Track[]; status: 'live' | 'case study' | 'concept' | 'in progress' | 'built'; ready?: boolean }
 export const tracks = [
   { id: 'ux', label: 'UX design', short: 'UX design', heading: 'Things I’ve designed.', note: 'Research, user flows and interfaces.' },
@@ -84,7 +89,12 @@ export const projects: Project[] = [
     role: 'UX/UI design & front-end development · Career Accelerator program',
     skills: ['HTML', 'CSS', 'JavaScript', 'Right-to-left layouts'],
     highlight: 'Nine product categories, five languages including right-to-left',
-    line: 'Nine product categories, in five languages' },
+    line: 'Nine product categories, in five languages', caseStudy: './loreal.html',
+    // from the repo (index.html, script.js, products.json), Farha's commits Nov 20–21, 2026
+    study: { outcome: 'An AI beauty advisor that builds a personal routine from real L’Oréal products, in five languages.',
+      facts: { role: 'UX/UI design + front-end', when: 'November 2026', built: 'HTML, CSS, JavaScript, OpenAI API through a Cloudflare Worker', context: 'Global Career Accelerator' },
+      flow: 'Picking products, then switching to Arabic: the whole page turns right to left.',
+      does: ['Browse 35 real L’Oréal products across nine categories, with search.', 'Pick the ones you use; your picks are saved in the browser, so they’re still there next visit.', 'Generate a routine from those products, then ask the advisor follow-up questions about it.', 'Read it all in English, French, Spanish, Arabic or Persian. Arabic and Persian lay out right to left.'] } },
   // from the résumé (Global Career Accelerator | Intel Sustainability Experiences)
   { slug: 'intel-timeline', tint: '#2E9C93', tracks: ['code'], title: 'Intel Sustainability Timeline', kind: 'Front-end · responsive web', status: 'live',
     card: { context: 'Global Career Accelerator × Intel', year: '2026', outcome: 'A responsive timeline, with right-to-left language support' },
@@ -108,7 +118,12 @@ export const projects: Project[] = [
     summary: 'A browser puzzle game, with its gameplay and visual feedback refined through iterative design.',
     role: 'Design & development',
     skills: ['HTML', 'CSS', 'JavaScript', 'AI-assisted development'],
-    line: 'Gameplay refined through iterative design' },
+    line: 'Gameplay refined through iterative design', caseStudy: './charity-water.html',
+    // from the repo (README.md, script.js), Farha's commits Oct 22–29, 2026
+    study: { outcome: 'A pipe puzzle where every turn brings a community closer to clean water.',
+      facts: { role: 'Design + front-end', when: 'October 2026', built: 'HTML, CSS, JavaScript, AI-assisted development', context: 'Global Career Accelerator' },
+      flow: 'Turning three pipes to connect the source to the tap, then the win screen.',
+      does: ['Turn a pipe by clicking, tapping, or pressing Enter or Space.', 'Water fills each pipe in charity: water blue the moment it connects.', 'A leak-free path wins, with your time, moves and up to three stars.', 'Three levels, each named for a real community: Tigray, Ethiopia; Rulindo, Rwanda; and Salima District, Malawi.'] } },
   // from the résumé (Global Career Accelerator | Intel: "a check-in system tracking 3 teams in real time") and its live page
   { slug: 'intel-check-in', tint: '#1E8FE0', tracks: ['code'], title: 'Intel Summit Check-In', kind: 'Front-end · event tool', status: 'live',
     card: { context: 'Global Career Accelerator × Intel', year: '2026', outcome: 'Tracks attendance for three teams in real time' }, clip: 'intel-check-in', main: 3,
@@ -120,7 +135,12 @@ export const projects: Project[] = [
     summary: 'Check-in for a sustainability summit, tracking attendance for three teams in real time.',
     role: 'Front-end developer · Global Career Accelerator × Intel · Jul–Oct 2026',
     skills: ['HTML', 'CSS', 'JavaScript'],
-    line: 'Three teams’ attendance, tracked in real time' },
+    line: 'Three teams’ attendance, tracked in real time', caseStudy: './intel-check-in.html',
+    // from the repo (index.html, script.js), Farha's commit Oct 5, 2026
+    study: { outcome: 'A summit check-in that tracks three teams toward a 50-guest goal, as people arrive.',
+      facts: { role: 'Front-end developer', when: 'October 2026', built: 'HTML, CSS, JavaScript', context: 'Global Career Accelerator × Intel' },
+      flow: 'Five guests checking in: each team’s count and the goal bar go up as they do.',
+      does: ['Check a guest in with their name and team: Water Wise, Net Zero or Renewables.', 'Each team’s count and the bar toward 50 guests update with every check-in, with a personal welcome.', 'The list of who’s arrived, and the counts, are saved in the browser, so a refresh loses nothing.', 'At 50 guests it announces the team with the most people.'] } },
 ]
 /** projects that can be shown now */
 export const shown = projects.filter(p => p.ready !== false)
