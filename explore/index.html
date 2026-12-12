@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four new directions · Farha Sajid portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Familjen+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Young+Serif&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- the comparison shell (neutral, so the directions carry the colour) */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#F2F1EE;color:#18181B;font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:inherit}
+.shell-h{max-width:1320px;margin:0 auto;padding:56px 28px 20px}
+.shell-h h1{font:400 clamp(2.4rem,5vw,4rem)/1 "Instrument Serif",serif;margin:0 0 14px;letter-spacing:-.01em}
+.shell-h p{max-width:70ch;margin:0 0 10px;color:#4A4A52}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump a{padding:9px 16px;border-radius:99px;border:1px solid #CFCDC6;text-decoration:none;font-weight:600;font-size:.95rem;background:#fff}
+.jump a:hover{border-color:#18181B}
+.dir{max-width:1320px;margin:0 auto;padding:48px 28px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;border-top:1px solid #DDDBD4}
+.meta h2{font:400 2.4rem/1 "Instrument Serif",serif;margin:0 0 6px}
+.meta .tag{font:600 .75rem/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B6A72;margin:0 0 14px}
+.meta p{margin:0 0 12px;font-size:.96rem}
+.meta dl{margin:14px 0 0;display:grid;gap:10px}
+.meta dt{font:600 .72rem/1 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#6B6A72}
+.meta dd{margin:3px 0 0;font-size:.92rem}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sw span{display:flex;align-items:center;gap:6px;font:500 .72rem "IBM Plex Mono",monospace;padding:4px 8px 4px 4px;border:1px solid #DDDBD4;border-radius:99px;background:#fff}
+.sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.fs-btn{margin-top:16px;font:600 .9rem "Instrument Sans";padding:10px 16px;border-radius:99px;border:1px solid #18181B;background:#18181B;color:#fff;cursor:pointer}
+.fs-btn:hover{background:#fff;color:#18181B}
+.frame{position:relative;height:min(78vh,760px);border-radius:14px;overflow:hidden;border:1px solid #D4D2CB;box-shadow:0 30px 60px -40px rgba(0,0,0,.4);container-type:inline-size;background:#fff}
+.frame>.pv{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+.frame.full{position:fixed;inset:0;height:auto;z-index:100;border-radius:0;border:0}
+.frame .close{display:none}
+.frame.full .close{display:block;position:fixed;top:14px;right:14px;z-index:101;font:600 .9rem "Instrument Sans";padding:9px 14px;border-radius:99px;border:0;background:#18181B;color:#fff;cursor:pointer}
+@media (max-width:900px){.dir{grid-template-columns:1fr}.frame{height:80vh}}
+.foot{max-width:1320px;margin:0 auto;padding:40px 28px 80px;color:#6B6A72;font-size:.9rem;border-top:1px solid #DDDBD4}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ================================================================== A · STUDIO DESK */
+.desk{--mat:#2E5A45;--mat-line:rgba(255,255,255,.09);--paper:#FBF8F1;--ink:#1D1D1F;--pencil:#F2C230;--tomato:#E2513A;--blue:#2B3E8F;
+  min-height:100%;background:var(--mat);color:var(--ink);font-family:"Instrument Sans",sans-serif;position:relative;
+  background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px}
+.desk-top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;color:#F3EEDF;font:600 .82rem "IBM Plex Mono",monospace}
+.desk-top nav{display:flex;gap:18px}
+.desk-top a{text-decoration:none}.desk-top a:hover{color:var(--pencil)}
+.desk-table{position:relative;height:640px;margin:0 16px}
+.obj{position:absolute;cursor:grab;touch-action:none;transition:box-shadow .2s,rotate .25s;user-select:none;outline:none}
+.obj:active{cursor:grabbing}
+.obj:hover,.obj:focus-visible{box-shadow:0 26px 40px -14px rgba(0,0,0,.55)!important}
+.obj:focus-visible{outline:3px solid var(--pencil);outline-offset:4px}
+.card-name{left:3%;top:4%;width:min(440px,46cqw);background:var(--paper);padding:24px 26px 20px;rotate:-2deg;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);
+  background-image:linear-gradient(transparent 46px,#E7A7A0 46px,#E7A7A0 47px,transparent 47px),repeating-linear-gradient(transparent 0 27px,#C9D7EA 27px 28px);background-position:0 0,0 20px}
+.card-name h1{font:400 clamp(2rem,4.6cqw,3.2rem)/1 "Instrument Serif",serif;margin:0 0 14px}
+.card-name p{margin:0;font-size:.98rem;line-height:28px}
+.card-name em{font-family:"Instrument Serif";font-size:1.15rem}
+.phone{left:56%;top:3%;width:170px;rotate:5deg;background:#111;border-radius:26px;padding:7px;box-shadow:0 14px 26px -12px rgba(0,0,0,.6)}
+.phone img{display:block;width:100%;border-radius:20px;aspect-ratio:9/19;object-fit:cover;object-position:top;background:#eee}
+.label{position:absolute;font:600 .72rem/1.25 "IBM Plex Mono",monospace;background:var(--pencil);color:var(--ink);padding:6px 9px;box-shadow:0 6px 12px -6px rgba(0,0,0,.5);white-space:nowrap}
+.phone .label{left:-36px;bottom:30px;rotate:-8deg}
+.sticky{position:absolute;width:150px;background:#FFE680;padding:12px;font:400 1.05rem/1.2 "Instrument Serif",serif;box-shadow:0 8px 14px -8px rgba(0,0,0,.5)}
+.phone .sticky{right:-120px;top:20px;rotate:7deg}
+.browser{left:78%;top:12%;width:250px;background:var(--paper);border-radius:8px;rotate:-4deg;box-shadow:0 12px 22px -12px rgba(0,0,0,.55);overflow:hidden}
+.browser .bar{display:flex;gap:5px;padding:8px 10px;background:#E8E2D4}.browser .bar i{width:8px;height:8px;border-radius:50%;background:#C9C0AE}
+.browser .in{padding:14px}
+.browser b{display:block;font:400 1.5rem/1 "Instrument Serif",serif;margin-bottom:8px}
+.lw{font:700 2rem/1 "Instrument Sans";color:var(--tomato);min-height:2.4rem}
+.langs{display:flex;gap:4px;margin-top:10px}
+.langs button{font:600 .68rem "IBM Plex Mono";border:1px solid #CFC6B3;background:#fff;padding:4px 6px;cursor:pointer;border-radius:4px}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dm{left:9%;top:52%;width:250px;background:#fff;border-radius:18px;padding:14px;rotate:3deg;box-shadow:0 12px 22px -12px rgba(0,0,0,.55)}
+.dm small{font:600 .66rem "IBM Plex Mono";color:#777;display:block;margin-bottom:8px}
+.dm .b{display:block;width:fit-content;max-width:90%;padding:7px 11px;border-radius:14px;background:#EFEDF3;font-size:.85rem;margin:4px 0}
+.dm .b.me{margin-left:auto;background:var(--blue);color:#fff}
+.dm h3,.bank h3,.browser h3{margin:10px 0 2px;font:400 1.4rem/1 "Instrument Serif",serif}
+.bank{left:40%;top:60%;width:250px;aspect-ratio:1.586;border-radius:14px;padding:16px;rotate:-6deg;color:#fff;
+  background:linear-gradient(135deg,#1D1D1F,#3A3850);box-shadow:0 12px 22px -12px rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:space-between}
+.bank .chip{width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#E8C66B,#B88E2F)}
+.bank span{font:500 .72rem "IBM Plex Mono";opacity:.8}
+.pencil{left:30%;top:40%;width:220px;height:16px;border-radius:3px;rotate:24deg;background:linear-gradient(90deg,#F2C230 0 82%,#E9CFA0 82% 92%,#333 92%);box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}
+.desk-hint{position:absolute;right:20px;bottom:16px;color:#E9F0E9;font:500 .78rem "IBM Plex Mono"}
+.desk-about{background:var(--paper);margin:0;padding:48px 28px;display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.desk-about h2{font:400 2.6rem/1 "Instrument Serif",serif;margin:0}
+.desk-about p{margin:0 0 12px;max-width:56ch}
+@container (max-width:700px){
+  .desk-table{height:auto;display:grid;gap:26px;padding:10px 6px 40px}
+  .obj{position:relative;left:auto!important;top:auto!important;justify-self:center;width:min(300px,86cqw)!important}
+  .card-name{width:auto!important;justify-self:stretch}
+  .phone{width:160px!important}.phone .sticky{display:none}.pencil{display:none}
+  .desk-about{grid-template-columns:1fr}.desk-top nav{display:none}
+}
+
+/* ================================================================== B · REDLINE */
+.rl{--bg:#FAFAF7;--ink:#121214;--mute:#5D5D66;--red:#FF2E63;--blue:#2F55FF;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Familjen Grotesk",sans-serif;position:relative}
+.rl-top{display:flex;align-items:center;gap:20px;padding:18px 28px;border-bottom:1px solid #E6E6E0;position:sticky;top:0;background:var(--bg);z-index:3}
+.rl-top b{font-weight:700;margin-right:auto}
+.rl-top a{text-decoration:none;font-weight:600;font-size:.95rem}
+.switch{display:flex;align-items:center;gap:10px;font:600 .78rem "IBM Plex Mono";border:1.5px solid var(--ink);border-radius:99px;padding:6px 6px 6px 12px;background:#fff;cursor:pointer;color:var(--ink)}
+.switch i{width:38px;height:22px;border-radius:99px;background:#DADAD4;position:relative;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-pressed=true] i{background:var(--red)}.switch[aria-pressed=true] i::after{left:19px}
+.rl-hero{padding:72px 28px 44px;max-width:1100px}
+.rl-hero h1{font:700 clamp(2.4rem,7cqw,5.6rem)/.95 "Familjen Grotesk";letter-spacing:-.04em;margin:0 0 22px}
+.rl-hero h1 span{color:var(--blue)}
+.rl-hero p{font-size:1.15rem;color:var(--mute);max-width:46ch;margin:0}
+.rl-list{padding:0 28px 30px}
+.row{display:grid;grid-template-columns:60px minmax(0,1.3fr) minmax(0,1fr) 140px;gap:18px;align-items:baseline;padding:22px 0;border-top:1px solid #E1E1DA;text-decoration:none;position:relative}
+.row:last-child{border-bottom:1px solid #E1E1DA}
+.row .n{font:500 .8rem "IBM Plex Mono";color:var(--mute)}
+.row h3{margin:0;font:700 clamp(1.5rem,3.4cqw,2.4rem)/1 "Familjen Grotesk";letter-spacing:-.03em;transition:color .2s,translate .3s}
+.row:hover h3{color:var(--blue);translate:8px 0}
+.row p{margin:0;color:var(--mute);font-size:.98rem}
+.row .k{font:500 .76rem "IBM Plex Mono";color:var(--mute);text-align:right}
+.rl-about{padding:50px 28px 70px;display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid #E1E1DA}
+.rl-about h2{margin:0;font:700 1.8rem "Familjen Grotesk";letter-spacing:-.02em}
+.rl-about p{margin:0 0 12px;max-width:60ch}
+/* the working layer */
+.note{display:none}
+.rl.x [data-spec]{outline:1px dashed var(--red);outline-offset:2px;position:relative}
+.rl.x [data-spec]::after{content:attr(data-spec);position:absolute;left:0;top:-20px;font:500 .64rem/1 "IBM Plex Mono";color:#fff;background:var(--red);padding:4px 6px;white-space:nowrap;z-index:2;pointer-events:none}
+.rl.x .grid{display:block}
+.grid{display:none;position:absolute;inset:0;pointer-events:none;z-index:1;margin:0 28px;
+  background:repeating-linear-gradient(90deg,rgba(47,85,255,.07) 0 calc((100% - 11*20px)/12),transparent calc((100% - 11*20px)/12) calc((100% - 11*20px)/12 + 20px))}
+.rl.x .note{display:block;position:absolute;right:0;top:50%;translate:0 -50%;width:min(300px,34cqw);background:#fff;border:1.5px solid var(--blue);border-radius:6px;padding:10px 12px;
+  font:400 .8rem/1.4 "IBM Plex Mono";color:var(--ink);box-shadow:0 12px 24px -16px rgba(0,0,0,.4);z-index:2}
+.note b{color:var(--blue)}
+.rl.x .row .k{visibility:hidden}
+.gap{display:none}
+.rl.x .gap{display:block;position:absolute;left:28px;width:1px;background:var(--red)}
+.rl.x .gap::after{content:attr(data-v);position:absolute;left:6px;top:50%;translate:0 -50%;font:500 .64rem "IBM Plex Mono";color:var(--red)}
+@container (max-width:700px){.row{grid-template-columns:36px 1fr}.row p,.row .k{grid-column:2}.row .k{text-align:left}.rl-about{grid-template-columns:1fr}.rl-top a{display:none}.rl.x .note{position:relative;right:auto;top:auto;translate:none;width:auto;grid-column:2;margin-top:8px}}
+
+/* ================================================================== C · FREQUENCY */
+.fq{--bg:#0C3437;--bg2:#08282A;--amber:#FFB000;--cream:#F6EEDC;--mute:#9FB7B3;--coral:#FF6B4A;min-height:100%;background:var(--bg);color:var(--cream);font-family:"Bricolage Grotesque",sans-serif}
+.fq-top{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;font:500 .8rem "DM Mono",monospace;color:var(--mute)}
+.fq-top b{color:var(--cream);font:800 1.1rem "Bricolage Grotesque";letter-spacing:-.02em}
+.onair{display:inline-flex;align-items:center;gap:8px;color:var(--coral)}
+.onair i{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 10px var(--coral);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.fq-hero{padding:34px 26px 10px}
+.fq-hero h1{margin:0;font:800 clamp(2.4rem,7.4cqw,6rem)/.92 "Bricolage Grotesque";letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+.fq-hero h1 em{font-style:normal;color:var(--amber)}
+.fq-hero p{margin:14px 0 0;color:var(--mute);font-size:1.05rem}
+.radio{margin:26px 26px 0;background:var(--bg2);border:1px solid rgba(246,238,220,.12);border-radius:18px;padding:22px 22px 26px}
+.dial{position:relative;height:86px;border-radius:10px;background:linear-gradient(#0F3F42,#0A2E30);overflow:hidden;cursor:ew-resize;touch-action:none;outline:none}
+.dial:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.ticks{position:absolute;inset:14px 0 auto;height:26px;background:repeating-linear-gradient(90deg,rgba(246,238,220,.35) 0 1px,transparent 1px 12px)}
+.ticks::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(246,238,220,.7) 0 2px,transparent 2px 60px)}
+.st b{font-weight:500}
+.st{position:absolute;bottom:10px;translate:-50% 0;font:500 .74rem "DM Mono";color:var(--mute);white-space:nowrap;transition:color .2s}
+.st.on{color:var(--amber);text-shadow:0 0 10px rgba(255,176,0,.6)}
+.needle{position:absolute;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--coral);box-shadow:0 0 12px var(--coral);translate:-50% 0}
+.fq-hint{margin:10px 0 0;font:500 .74rem "DM Mono";color:var(--mute)}
+.show{position:relative;margin-top:22px;min-height:230px;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:22px;align-items:center}
+.show .freq{font:500 .8rem "DM Mono";color:var(--amber)}
+.show h2{margin:6px 0 8px;font:800 clamp(2rem,5cqw,3.6rem)/.95 "Bricolage Grotesque";letter-spacing:-.04em}
+.show p{margin:0 0 8px;color:var(--cream);opacity:.85;max-width:44ch}
+.show .proof{font:500 .82rem "DM Mono";color:var(--amber);opacity:1}
+.show a{display:inline-block;margin-top:10px;font-weight:700;color:var(--cream);text-decoration-color:var(--amber);text-underline-offset:4px}
+.cover{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--bg2) 0 14%,var(--amber) 14.5% 16%,#151515 16.5% 100%);position:relative;box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
+.cover::before{content:"";position:absolute;inset:6%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+.cover.spin{animation:spin 4s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.static{position:absolute;inset:-8px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;mix-blend-mode:screen}
+.fq-about{padding:48px 26px 60px;display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.fq-about h2{margin:0;font:800 1.8rem "Bricolage Grotesque";color:var(--amber)}
+.fq-about p{margin:0 0 12px;max-width:58ch;color:var(--cream);opacity:.9}
+@container (max-width:700px){.show{grid-template-columns:1fr}.cover{display:none}.fq-about{grid-template-columns:1fr}.st b{display:none}}
+
+/* ================================================================== D · FIELD GUIDE */
+.fg{--paper:#ECEFE2;--paper2:#E2E7D4;--forest:#1F3B2D;--mute:#4E6256;--persimmon:#D9532B;--iris:#4F4FC8;min-height:100%;background:var(--paper);color:var(--forest);font-family:"Young Serif",serif;position:relative;padding-right:56px}
+.fg-tabs{position:absolute;right:0;top:0;bottom:0;width:56px;display:flex;flex-direction:column;gap:4px;padding-top:90px}
+.fg-tabs a{writing-mode:vertical-rl;text-decoration:none;font:600 .7rem "Martian Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:14px 8px;border-radius:8px 0 0 8px;color:#fff;text-align:center}
+.fg-tabs a:nth-child(1){background:var(--persimmon)}.fg-tabs a:nth-child(2){background:var(--iris)}.fg-tabs a:nth-child(3){background:#B0367A}.fg-tabs a:nth-child(4){background:#5E7F2E}.fg-tabs a:nth-child(5){background:var(--forest)}
+.fg-tabs a:hover{padding-right:16px}
+.fg-head{padding:34px 34px 10px;border-bottom:1.5px solid var(--forest);margin:0 0 0 34px;padding-left:0}
+.fg-head small{font:600 .7rem "Martian Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.fg-head h1{margin:10px 0 8px;font:400 clamp(2.2rem,6cqw,4.6rem)/.98 "Young Serif";letter-spacing:-.02em}
+.fg-head h1 i{color:var(--persimmon);font-style:normal}
+.fg-head p{margin:0 0 20px;max-width:52ch;font-family:"Instrument Sans";font-size:1.05rem;color:var(--mute)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:26px 34px 40px}
+.plate{perspective:1200px;min-height:380px;cursor:pointer;outline:none}
+.plate-in{position:relative;height:100%;min-height:380px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.plate.flip .plate-in{transform:rotateY(180deg)}
+.plate:focus-visible .face{outline:3px solid var(--iris);outline-offset:3px}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#F6F7EE;border:1.5px solid var(--forest);padding:18px;display:flex;flex-direction:column}
+.face.back{transform:rotateY(180deg);background:var(--forest);color:var(--paper)}
+.pl-no{display:flex;justify-content:space-between;font:600 .66rem "Martian Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.face.back .pl-no{color:#B9C8B4}
+.face img{flex:1;min-height:0;width:100%;object-fit:contain;margin:6px 0;transition:transform .5s}
+.plate:hover .face img{transform:rotate(-2deg) scale(1.03)}
+.face h3{margin:0;font:400 1.7rem/1 "Young Serif"}
+.face .hab{margin:4px 0 0;font:400 .82rem "Instrument Sans";color:var(--mute)}
+.face.back h3{margin:16px 0 12px}
+.face.back p{margin:0 0 10px;font:400 .95rem/1.45 "Instrument Sans"}
+.face.back .obs{font:600 .72rem/1.5 "Martian Mono";color:#F4B9A3;text-transform:uppercase;letter-spacing:.04em}
+.face.back a{margin-top:auto;color:#fff;font:600 .95rem "Instrument Sans"}
+.pk{grid-column:1/-1;min-height:0}
+.pk .face{position:relative;flex-direction:row;align-items:center;gap:18px;border-style:dashed}
+.fg-about{margin:0 34px;padding:34px 0 60px;border-top:1.5px solid var(--forest);display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.fg-about h2{margin:0;font:400 2rem "Young Serif"}
+.fg-about p{margin:0 0 12px;font-family:"Instrument Sans";max-width:58ch}
+@container (max-width:700px){.fg{padding-right:0}.fg-tabs{display:none}.plates{grid-template-columns:1fr;padding:20px}.fg-head{margin-left:20px;padding-right:20px}.fg-about{grid-template-columns:1fr;margin:0 20px}}
+</style>
+</head>
+<body>
+
+<header class="shell-h">
+  <h1>Four new directions</h1>
+  <p>A fresh start for your portfolio: four concepts that share nothing with the garden, the poster or the kinetic-letter versions. Every preview uses your real projects and facts only, and each one's signature interaction works. Scroll inside a preview, try its signature, or open it full screen.</p>
+  <p>Pick one (or name parts to combine) and I'll build it as a brand-new codebase in this folder.</p>
+  <nav class="jump" aria-label="Directions"><a href="#a">A · Studio Desk</a><a href="#b">B · Redline</a><a href="#c">C · Frequency</a><a href="#d">D · Field Guide</a></nav>
+</header>
+
+<!-- ======================================================== A -->
+<section class="dir" id="a" aria-labelledby="a-h">
+  <div class="meta">
+    <h2 id="a-h">A · Studio Desk</h2>
+    <p class="tag">tactile · playful · hands-on</p>
+    <p>Your portfolio is your work table, seen from above. Each project is a real object you made: a phone prototype, a live web page, a DM thread from your henna business, a bank card for Pokket. Visitors pick them up and move them around.</p>
+    <dl>
+      <dt>Signature</dt><dd>Drag any object around the cutting mat. Objects lift when you hover, and each carries a pencil-yellow label with its real proof.</dd>
+      <dt>Colour</dt><dd><div class="sw"><span><i style="background:#2E5A45"></i>#2E5A45 mat</span><span><i style="background:#FBF8F1"></i>#FBF8F1 paper</span><span><i style="background:#F2C230"></i>#F2C230 pencil</span><span><i style="background:#E2513A"></i>#E2513A tomato</span><span><i style="background:#2B3E8F"></i>#2B3E8F ink blue</span></div></dd>
+      <dt>Type</dt><dd>Instrument Serif (names, notes) + Instrument Sans (text) + IBM Plex Mono (labels)</dd>
+      <dt>How it connects you</dt><dd>Designer, builder and business owner all sit on the same table, side by side.</dd>
+      <dt>Mobile</dt><dd>The objects stack into a column; dragging turns into scrolling.</dd>
+      <dt>Art needed</dt><dd>None to start (it uses your screenshots). Later, optional: photographed or illustrated props.</dd>
+    </dl>
+    <button class="fs-btn" type="button" data-fs="pa">Open full screen</button>
+  </div>
+  <div class="frame" id="pa"><button class="close" type="button">Close</button>
+    <div class="pv"><div class="desk">
+      <div class="desk-top"><span>farha sajid / studio</span><nav><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a></nav></div>
+      <div class="desk-table">
+        <div class="obj card-name" tabindex="0" aria-label="Name card">
+          <h1>Farha Sajid</h1>
+          <p>UX/UI designer &amp; creative developer in Atlanta. I research, design and build: from interviews to prototypes to front-end code. <em>Pick things up.</em></p>
+        </div>
+        <div class="obj phone" tabindex="0" aria-label="Ascend, UX research, mobile app">
+          <img src="https://framerusercontent.com/images/qxL6O1izYge1vSERNR8CUzEbMkE.png" alt="Ascend app screen" draggable="false">
+          <span class="label">ASCEND · 60% → 100%<br>task completion</span>
+          <span class="sticky">A clear path through college applications for first-gen students.</span>
+        </div>
+        <div class="obj browser" tabindex="0" aria-label="L'Oréal Beauty Assistant, live web app">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="in"><b>L'Oréal Beauty Assistant</b><div class="lw" id="lw">routine</div>
+            <div class="langs" role="group" aria-label="Language">
+              <button type="button" aria-pressed="true" data-w="routine" data-d="ltr">EN</button><button type="button" aria-pressed="false" data-w="rutina" data-d="ltr">ES</button><button type="button" aria-pressed="false" data-w="routine" data-d="ltr">FR</button><button type="button" aria-pressed="false" data-w="روتين" data-d="rtl">AR</button><button type="button" aria-pressed="false" data-w="روال" data-d="rtl">FA</button>
+            </div></div>
+          <span class="label" style="right:-14px;bottom:-14px;rotate:6deg">LIVE · 5 LANGUAGES</span>
+        </div>
+        <div class="obj dm" tabindex="0" aria-label="Atlanta Henna, service design">
+          <small>EXAMPLE CONVERSATION</small>
+          <span class="b">hi! are you free on the 14th?</span><span class="b me">I am! What's the occasion?</span><span class="b">a wedding… how much is it?</span>
+          <h3>Atlanta Henna</h3><span style="font-size:.85rem">My business since 13. How clients find, choose and book.</span>
+        </div>
+        <div class="obj bank" tabindex="0" aria-label="Pokket, fintech, in progress">
+          <div class="chip"></div><div><h3>Pokket</h3><span>FINTECH · IN PROGRESS</span></div>
+        </div>
+        <div class="obj pencil" tabindex="0" aria-label="Pencil"></div>
+        <p class="desk-hint">drag things around · arrow keys work too</p>
+      </div>
+      <div class="desk-about"><h2>About</h2><div><p>Born in New Delhi, raised in Atlanta from age five. I've run my own henna business since I was 13, which taught me to listen first, price my own work and finish under pressure.</p><p>Open to UX/UI internships, junior product roles and freelance work.</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================================================== B -->
+<section class="dir" id="b" aria-labelledby="b-h">
+  <div class="meta">
+    <h2 id="b-h">B · Redline</h2>
+    <p class="tag">precise · editorial · confident</p>
+    <p>A calm, very well-set page, with a switch that shows how it was made. "Show the working" reveals the grid, spacing, type specs and the research notes behind each project, the way a designer marks up a spec.</p>
+    <dl>
+      <dt>Signature</dt><dd>The "Show the working" switch in the top bar. It proves craft instead of claiming it.</dd>
+      <dt>Colour</dt><dd><div class="sw"><span><i style="background:#FAFAF7"></i>#FAFAF7</span><span><i style="background:#121214"></i>#121214</span><span><i style="background:#FF2E63"></i>#FF2E63 redline</span><span><i style="background:#2F55FF"></i>#2F55FF spec blue</span></div></dd>
+      <dt>Type</dt><dd>Familjen Grotesk (display + text) + IBM Plex Mono (specs)</dd>
+      <dt>How it connects you</dt><dd>Your design process is the visual language: research notes, measurements and front-end detail, visible on demand.</dd>
+      <dt>Mobile</dt><dd>A single column; spec notes sit inline beneath each project.</dd>
+      <dt>Art needed</dt><dd>None. Optional: one strong image per project for hover.</dd>
+    </dl>
+    <button class="fs-btn" type="button" data-fs="pb">Open full screen</button>
+  </div>
+  <div class="frame" id="pb"><button class="close" type="button">Close</button>
+    <div class="pv"><div class="rl" id="rl">
+      <div class="rl-top"><b>Farha Sajid</b><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a>
+        <button class="switch" type="button" aria-pressed="false" id="rlx">Show the working <i></i></button></div>
+      <div class="grid" aria-hidden="true"></div>
+      <div class="rl-hero">
+        <h1 data-spec="h1 · Familjen 700 · 88/0.95 · −4% tracking">I design interfaces, then <span>build them</span>.</h1>
+        <p data-spec="lede · 18/1.55 · max 46ch">UX/UI designer &amp; creative developer in Atlanta. From interviews to prototypes to front-end code.</p>
+      </div>
+      <div class="rl-list">
+        <a class="row" href="#"><span class="n">01</span><h3 data-spec="h3 · 38/1">Ascend</h3><p>A clear path through college applications for first-generation students.</p><span class="k">UX research · mobile</span>
+          <span class="note"><b>Working:</b> two rounds of usability testing. Task completion went from 60% to 100% across core flows.</span></a>
+        <a class="row" href="#"><span class="n">02</span><h3>L'Oréal Beauty Assistant</h3><p>Pick your products, get a routine. In five languages.</p><span class="k">Design + front-end · live</span>
+          <span class="note"><b>Working:</b> live on GitHub Pages, nine categories, five languages including right-to-left.</span></a>
+        <a class="row" href="#"><span class="n">03</span><h3>Atlanta Henna</h3><p>My business runs on DMs. I studied how clients find, choose and book.</p><span class="k">Service design</span>
+          <span class="note"><b>Working:</b> founder and artist since 13. UX study and proposed booking concepts.</span></a>
+        <a class="row" href="#"><span class="n">04</span><h3>Pokket</h3><p>A banking app designed to make managing money feel simple.</p><span class="k">Fintech · in progress</span>
+          <span class="note"><b>Working:</b> case study coming soon.</span></a>
+      </div>
+      <div class="rl-about"><h2 data-spec="h2 · 28/1">About</h2><div><p>Born in New Delhi, raised in Atlanta from age five. I've run my own henna business since I was 13, which taught me to listen first, price my own work and finish under pressure.</p><p>Open to UX/UI internships, junior product roles and freelance work.</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================================================== C -->
+<section class="dir" id="c" aria-labelledby="c-h">
+  <div class="meta">
+    <h2 id="c-h">C · Frequency</h2>
+    <p class="tag">warm · nocturnal · memorable</p>
+    <p>Your portfolio is a late-night radio show. One dial tunes between your projects. Static crackles between stations, and when a project comes in clearly, its record spins and the details show up.</p>
+    <dl>
+      <dt>Signature</dt><dd>The tuning dial: drag the needle, click a station, or use the arrow keys.</dd>
+      <dt>Colour</dt><dd><div class="sw"><span><i style="background:#0C3437"></i>#0C3437 deep teal</span><span><i style="background:#FFB000"></i>#FFB000 tube amber</span><span><i style="background:#F6EEDC"></i>#F6EEDC cream</span><span><i style="background:#FF6B4A"></i>#FF6B4A on-air</span></div></dd>
+      <dt>Type</dt><dd>Bricolage Grotesque (display, optical sizes) + DM Mono (frequencies)</dd>
+      <dt>How it connects you</dt><dd>Four different channels from one voice: research, front-end, your own business and fintech.</dd>
+      <dt>Mobile</dt><dd>The dial stays full width and swipe tunes it; the record art hides.</dd>
+      <dt>Art needed</dt><dd>None. Optional: a "cover" image per project to sit on the record.</dd>
+    </dl>
+    <button class="fs-btn" type="button" data-fs="pc">Open full screen</button>
+  </div>
+  <div class="frame" id="pc"><button class="close" type="button">Close</button>
+    <div class="pv"><div class="fq">
+      <div class="fq-top"><b>farha.fm</b><span class="onair"><i></i> ON AIR · ATLANTA</span></div>
+      <div class="fq-hero"><h1>Tune in to things<br>people <em>enjoy</em> using.</h1><p>Farha Sajid · UX/UI designer &amp; creative developer</p></div>
+      <div class="radio">
+        <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Tune between projects" aria-valuemin="88" aria-valuemax="108" aria-valuenow="88.1">
+          <div class="ticks"></div><div id="stations"></div><div class="needle" id="needle"></div><canvas class="static" id="static"></canvas>
+        </div>
+        <p class="fq-hint">drag the needle · click a station · ← → keys</p>
+        <div class="show" aria-live="polite"><div id="showtxt"></div><div class="cover" id="cover" aria-hidden="true"></div></div>
+      </div>
+      <div class="fq-about"><h2>Liner notes</h2><div><p>Born in New Delhi, raised in Atlanta from age five. I've run my own henna business since I was 13, which taught me to listen first, price my own work and finish under pressure.</p><p>Open to UX/UI internships, junior product roles and freelance work.</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================================================== D -->
+<section class="dir" id="d" aria-labelledby="d-h">
+  <div class="meta">
+    <h2 id="d-h">D · Field Guide</h2>
+    <p class="tag">curious · illustrated · gentle</p>
+    <p>A naturalist's field guide to your work. Each project is a numbered plate illustrated with one of your painted flowers. Turn a plate over to read the field notes: your role, what you observed, what changed.</p>
+    <dl>
+      <dt>Signature</dt><dd>Plates flip over (click or press Enter), and coloured index tabs run down the right edge like a real guidebook.</dd>
+      <dt>Colour</dt><dd><div class="sw"><span><i style="background:#ECEFE2"></i>#ECEFE2 sage paper</span><span><i style="background:#1F3B2D"></i>#1F3B2D forest</span><span><i style="background:#D9532B"></i>#D9532B persimmon</span><span><i style="background:#4F4FC8"></i>#4F4FC8 iris</span></div></dd>
+      <dt>Type</dt><dd>Young Serif (titles) + Instrument Sans (text) + Martian Mono (plate numbers)</dd>
+      <dt>How it connects you</dt><dd>The careful observer behind both research and art: noticing, recording, then designing.</dd>
+      <dt>Mobile</dt><dd>Plates stack in one column; the side tabs give way to the normal menu.</dd>
+      <dt>Art needed</dt><dd>Uses your existing painted flowers. Optional: one plate painted for each project.</dd>
+    </dl>
+    <button class="fs-btn" type="button" data-fs="pd">Open full screen</button>
+  </div>
+  <div class="frame" id="pd"><button class="close" type="button">Close</button>
+    <div class="pv"><div class="fg">
+      <nav class="fg-tabs" aria-label="Index"><a href="#">Plates</a><a href="#">Notes</a><a href="#">About</a><a href="#">Contact</a><a href="#">CV</a></nav>
+      <div class="fg-head"><small>Vol. I · Atlanta · 2026</small><h1>A field guide to<br>Farha Sajid<i>.</i></h1><p>UX/UI designer &amp; creative developer. Observations, specimens and things built from them. Turn any plate over to read its notes.</p></div>
+      <div class="plates">
+        <div class="plate" tabindex="0" role="button" aria-pressed="false" aria-label="Plate I, Ascend. Press to turn over."><div class="plate-in">
+          <div class="face"><div class="pl-no"><span>Plate I</span><span>UX research · mobile app</span></div><img src="art/flower-poppy.webp" alt=""><h3>Ascend</h3><p class="hab">A clear path through college applications for first-generation students.</p></div>
+          <div class="face back"><div class="pl-no"><span>Field notes · I</span><span>Jul–Oct 2026</span></div><h3>Ascend</h3><p>Sole UX/UI designer, in Figma.</p><p class="obs">Observed: task completion 60% → 100% across core flows after two rounds of testing</p><a href="#">Read the case study →</a></div>
+        </div></div>
+        <div class="plate" tabindex="0" role="button" aria-pressed="false" aria-label="Plate II, L'Oréal Beauty Assistant. Press to turn over."><div class="plate-in">
+          <div class="face"><div class="pl-no"><span>Plate II</span><span>Design + front-end · live</span></div><img src="art/flower-cosmos.webp" alt=""><h3>L'Oréal Beauty Assistant</h3><p class="hab">Pick your products, get a routine. In five languages.</p></div>
+          <div class="face back"><div class="pl-no"><span>Field notes · II</span><span>Career Accelerator</span></div><h3>L'Oréal Beauty Assistant</h3><p>UX/UI design and front-end development.</p><p class="obs">Observed: live on GitHub Pages: nine categories, five languages including right-to-left</p><a href="#">Read the case study →</a></div>
+        </div></div>
+        <div class="plate" tabindex="0" role="button" aria-pressed="false" aria-label="Plate III, Atlanta Henna. Press to turn over."><div class="plate-in">
+          <div class="face"><div class="pl-no"><span>Plate III</span><span>Service design · my business</span></div><img src="art/flower-lavender.webp" alt=""><h3>Atlanta Henna</h3><p class="hab">My business runs on DMs. I studied how clients find, choose and book.</p></div>
+          <div class="face back"><div class="pl-no"><span>Field notes · III</span><span>Since age 13</span></div><h3>Atlanta Henna</h3><p>Founder and artist. A UX study of my own booking process, with proposed concepts.</p><a href="#">Read the case study →</a></div>
+        </div></div>
+        <div class="plate" tabindex="0" role="button" aria-pressed="false" aria-label="Plate IV, Pokket. Press to turn over."><div class="plate-in">
+          <div class="face"><div class="pl-no"><span>Plate IV</span><span>Fintech · UX/UI</span></div><img src="art/flower-forgetmenot.webp" alt=""><h3>Pokket</h3><p class="hab">A banking app designed to make managing money feel simple.</p></div>
+          <div class="face back"><div class="pl-no"><span>Field notes · IV</span><span>In progress</span></div><h3>Pokket</h3><p>Still growing. Case study coming soon.</p></div>
+        </div></div>
+      </div>
+      <div class="fg-about"><h2>About the observer</h2><div><p>Born in New Delhi, raised in Atlanta from age five. I've run my own henna business since I was 13, which taught me to listen first, price my own work and finish under pressure.</p><p>Open to UX/UI internships, junior product roles and freelance work.</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<p class="foot">Every fact here comes from your current site's content file; nothing is invented. Fonts load from Google Fonts for this preview only. The flower plates in D are your own painted artwork.</p>
+
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* full-screen previews */
+document.querySelectorAll('[data-fs]').forEach(b => b.addEventListener('click', () => { const f = document.getElementById(b.dataset.fs); f.classList.add('full'); f.querySelector('.close').focus() }))
+document.querySelectorAll('.frame .close').forEach(b => b.addEventListener('click', () => b.closest('.frame').classList.remove('full')))
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.frame.full').forEach(f => f.classList.remove('full')) })
+
+/* A · drag objects on the desk (pointer + arrow keys) */
+let z = 10
+document.querySelectorAll('.desk .obj').forEach(o => {
+  let d = null
+  const isStacked = () => getComputedStyle(o).position !== 'absolute'
+  o.addEventListener('pointerdown', e => {
+    if (isStacked() || e.target.closest('button')) return
+    const t = o.parentElement.getBoundingClientRect(), r = o.getBoundingClientRect()
+    d = { dx: e.clientX - r.left, dy: e.clientY - r.top, t }
+    o.style.zIndex = ++z; o.setPointerCapture(e.pointerId); o.style.rotate = '0deg'
+  })
+  o.addEventListener('pointermove', e => {
+    if (!d) return
+    o.style.left = `${e.clientX - d.t.left - d.dx}px`; o.style.top = `${e.clientY - d.t.top - d.dy}px`
+  })
+  const end = () => { if (!d) return; d = null; o.style.rotate = `${(Math.random() * 8 - 4).toFixed(1)}deg` }
+  o.addEventListener('pointerup', end); o.addEventListener('pointercancel', end)
+  o.addEventListener('keydown', e => {
+    if (isStacked()) return
+    const m = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]
+    if (!m) return
+    e.preventDefault(); o.style.zIndex = ++z
+    o.style.left = `${o.offsetLeft + m[0]}px`; o.style.top = `${o.offsetTop + m[1]}px`
+  })
+})
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b))
+  const w = document.getElementById('lw'); w.textContent = b.dataset.w; w.dir = b.dataset.d
+}))
+
+/* B · show the working */
+const rlx = document.getElementById('rlx')
+rlx.addEventListener('click', () => { const on = rlx.getAttribute('aria-pressed') !== 'true'; rlx.setAttribute('aria-pressed', on); document.getElementById('rl').classList.toggle('x', on) })
+
+/* C · the tuning dial */
+const STATIONS = [
+  { f: 88.1, t: 'Ascend', k: 'UX research · mobile app', s: 'A clear path through college applications for first-generation students.', p: 'Task completion 60% → 100% after two rounds of testing' },
+  { f: 93.7, t: "L'Oréal Beauty Assistant", k: 'Design + front-end · live', s: 'Pick your products, get a routine. In five languages.', p: 'Live on GitHub Pages · 5 languages incl. right-to-left' },
+  { f: 99.5, t: 'Atlanta Henna', k: 'Service design · my own business', s: 'My business runs on DMs. I studied how clients find, choose and book.', p: 'Founder and artist since 13' },
+  { f: 104.9, t: 'Pokket', k: 'Fintech · in progress', s: 'A banking app designed to make managing money feel simple.', p: 'Case study coming soon' },
+]
+const MIN = 86, MAX = 108
+const dial = document.getElementById('dial'), needle = document.getElementById('needle'), cover = document.getElementById('cover'), txt = document.getElementById('showtxt')
+const pct = f => ((f - MIN) / (MAX - MIN)) * 100
+document.getElementById('stations').innerHTML = STATIONS.map((s, i) => `<span class="st" data-i="${i}" style="left:${pct(s.f)}%">${s.f.toFixed(1)}<b> ${s.t.split(' ')[0]}</b></span>`).join('')
+const cv = document.getElementById('static'), cx = cv.getContext('2d')
+let freq = STATIONS[0].f, current = -1
+function noise(amount) {
+  cv.width = 160; cv.height = 40; cv.style.opacity = amount
+  if (!amount || reduced) return
+  const img = cx.createImageData(160, 40)
+  for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = v; img.data[i + 1] = v * .85; img.data[i + 2] = v * .6; img.data[i + 3] = 255 }
+  cx.putImageData(img, 0, 0); cv.style.width = '100%'; cv.style.height = '100%'
+}
+function tune(f) {
+  freq = Math.max(MIN, Math.min(MAX, f))
+  needle.style.left = pct(freq) + '%'
+  dial.setAttribute('aria-valuenow', freq.toFixed(1))
+  let best = 0, dist = 99
+  STATIONS.forEach((s, i) => { const d = Math.abs(s.f - freq); if (d < dist) { dist = d; best = i } })
+  const clear = dist < 0.8
+  document.querySelectorAll('.st').forEach(e => e.classList.toggle('on', clear && +e.dataset.i === best))
+  noise(clear ? 0 : Math.min(.55, dist / 3))
+  dial.setAttribute('aria-valuetext', clear ? `${STATIONS[best].f} FM, ${STATIONS[best].t}` : `${freq.toFixed(1)} FM, static`)
+  if (clear && best !== current) {
+    current = best; const s = STATIONS[best]
+    txt.innerHTML = `<div class="freq">NOW PLAYING · ${s.f.toFixed(1)} FM · ${s.k}</div><h2>${s.t}</h2><p>${s.s}</p><p class="proof">${s.p}</p>${s.t === 'Pokket' ? '' : '<a href="#">Read the case study</a>'}`
+    cover.classList.toggle('spin', !reduced)
+  } else if (!clear && current !== -1) {
+    current = -1; txt.innerHTML = `<div class="freq">${freq.toFixed(1)} FM · searching…</div><h2 style="opacity:.35">·····</h2>`; cover.classList.remove('spin')
+  }
+}
+const fromX = x => { const r = dial.getBoundingClientRect(); return MIN + ((x - r.left) / r.width) * (MAX - MIN) }
+let dragging = false
+dial.addEventListener('pointerdown', e => { dragging = true; dial.setPointerCapture(e.pointerId); tune(fromX(e.clientX)) })
+dial.addEventListener('pointermove', e => { if (dragging) tune(fromX(e.clientX)) })
+const snap = () => { if (!dragging) return; dragging = false; const s = STATIONS.reduce((a, b) => Math.abs(b.f - freq) < Math.abs(a.f - freq) ? b : a); if (Math.abs(s.f - freq) < 1.6) glide(s.f) }
+dial.addEventListener('pointerup', snap); dial.addEventListener('pointercancel', snap)
+function glide(to) {
+  if (reduced) return tune(to)
+  const from = freq, t0 = performance.now()
+  const step = t => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); tune(from + (to - from) * e); if (k < 1) requestAnimationFrame(step) }
+  requestAnimationFrame(step)
+}
+dial.addEventListener('keydown', e => {
+  const i = STATIONS.findIndex(s => s.f > freq + 0.05), j = [...STATIONS].reverse().findIndex(s => s.f < freq - 0.05)
+  if (e.key === 'ArrowRight' && i !== -1) { e.preventDefault(); glide(STATIONS[i].f) }
+  if (e.key === 'ArrowLeft' && j !== -1) { e.preventDefault(); glide(STATIONS[STATIONS.length - 1 - j].f) }
+})
+tune(STATIONS[0].f)
+
+/* D · plates turn over */
+document.querySelectorAll('.plate').forEach(p => {
+  const turn = () => { const on = !p.classList.contains('flip'); p.classList.toggle('flip', on); p.setAttribute('aria-pressed', on) }
+  p.addEventListener('click', e => { if (!e.target.closest('a')) turn() })
+  p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn() } })
+})
+</script>
+</body>
+</html>

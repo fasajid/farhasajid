@@ -1,0 +1,35 @@
+/* Selected work: two to a row. Screenshots wait in black and white, and take their color when you reach for one. */
+.pw-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem 2rem;margin-bottom:clamp(1.6rem,3vw,2.6rem)}
+.pw-head .sec-title{margin:0}
+/* full width, the same space on both sides of the page as between the cards */
+.work:has(.pw){--side:max(var(--gutter),calc(var(--margin) + 2rem));--gap:clamp(1.25rem,3vw,2.5rem);max-width:none;padding-right:var(--side)}
+.pw-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.card{position:relative;scroll-margin-top:96px}
+/* each card a sheet of paper taped onto the page */
+.card-link{position:relative;display:flex;flex-direction:column;height:100%;padding:12px 12px 1.4rem;background:var(--paper);color:inherit;text-decoration:none;border-radius:3px;
+  box-shadow:0 1px 1px rgba(50,34,18,.14),0 10px 18px -10px rgba(50,34,18,.4);transition:translate .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.card-link::before{content:"";position:absolute;z-index:2;left:50%;top:-11px;width:76px;height:22px;translate:-50% 0;rotate:-3deg;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card:nth-child(even) .card-link::before{rotate:2.5deg}
+.card-pic{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:#ece9e2;outline:1px solid rgba(27,26,23,.1);outline-offset:-1px}
+.card-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.04);
+  transition:filter .7s cubic-bezier(.25,.6,.3,1),scale .9s cubic-bezier(.2,.7,.2,1)}
+.card-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s}
+.card.moving .card-pic video{opacity:1}
+.card-text{display:flex;flex-direction:column;padding:0 .5rem}
+.card-meta{order:-1;margin-top:1rem;font:400 1.02rem/1.2 var(--hand);letter-spacing:.02em;color:var(--ink-2)}
+.card-out{margin-top:.45rem;max-width:52ch;font-size:1.05rem;line-height:1.45;color:var(--ink-2)}
+.card-out b{display:block;margin-bottom:.1rem;font:600 clamp(1.5rem,2.4vw,2rem)/1.15 var(--text);letter-spacing:-.02em;color:var(--ink)}
+.pw-more{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:var(--gap) 0 0;font-size:1rem;color:var(--ink-2)}
+.pw-more>span:first-child{font:400 1.1rem/1.4 var(--hand);color:var(--ink)}
+.pw-more a{color:var(--ink);font-weight:600;text-decoration:underline 1px;text-underline-offset:4px}
+.card-h{display:flex;align-items:baseline;gap:.5rem;margin:.3rem 0 0;font:600 clamp(1.25rem,1.9vw,1.55rem)/1.2 var(--text);letter-spacing:-.015em}
+.card-arrow{font-weight:400;transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+/* color comes in: on hover, on keyboard focus, and on a touch screen while the card is mid-screen */
+.card-link:is(:hover,:focus-visible) .card-pic img,.card.lit .card-pic img{filter:none}
+.card-link:focus-visible{outline:2.5px solid var(--ink);outline-offset:5px}
+@media (prefers-reduced-motion:no-preference){
+  .card-link:is(:hover,:focus-visible){translate:0 -4px;box-shadow:0 1px 1px rgba(50,34,18,.14),0 18px 26px -12px rgba(50,34,18,.42)}
+  .card-link:is(:hover,:focus-visible) .card-pic img,.card.lit .card-pic img{scale:1.035}
+  .card-link:is(:hover,:focus-visible) .card-arrow{translate:4px 0}
+}
+@media (max-width:760px){.pw-grid{grid-template-columns:1fr}.card-link{padding:10px 10px 1.2rem}}

@@ -1,0 +1,540 @@
+/* What's in my bag: a page of my sketchbook. Plain paper, a red margin, spiral holes along the top;
+   everything in the bag is drawn straight onto the page, and the paper bits are taped in. */
+:root{
+  --page:#FAF9F5;
+  --paper:#FFFDF8;
+  --ink:#1B1A17;
+  --ink-2:#3F3B35;      /* 10:1 on the page */
+  --line:rgba(27,26,23,.42);
+  --rule:rgba(210,96,86,.5);
+  --pink:#D9577F;       /* selective accent: the hint arrow, tooltips' underline; 3.6:1 on the page, so never for text */
+  --margin:64px;
+  --grid-c:rgba(84,132,186,.16);   /* light blue graph-paper rules */
+  --tape:rgba(240,228,190,.82);
+  --mark:"Permanent Marker", "Marker Felt", cursive;
+  --hand:"Patrick Hand SC", "Comic Sans MS", cursive;
+  --text:"Instrument Sans", system-ui, sans-serif;
+  --script:"Homemade Apple", "Bradley Hand", cursive;   /* headlines: joined-up handwriting */
+  --gutter:clamp(1rem,3vw,2.5rem);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.5 var(--text);-webkit-font-smoothing:antialiased;
+  background-color:var(--page);
+  /* a notebook page: light graph-paper grid over near-white paper with a
+     visible tooth, soft mottling, a few faint graphite smudges, darkening a little toward its edges */
+  background-image:
+    linear-gradient(var(--grid-c) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-c) 1px,transparent 1px),
+    linear-gradient(180deg,rgba(60,60,70,.05),transparent 70px),
+    linear-gradient(90deg,rgba(70,70,80,.035),transparent 5%,transparent 95%,rgba(70,70,80,.035)),
+    radial-gradient(ellipse 22% 9% at 88% 22%,rgba(70,70,75,.05),transparent 70%),
+    radial-gradient(ellipse 16% 7% at 9% 58%,rgba(70,70,75,.045),transparent 70%),
+    radial-gradient(ellipse 25% 8% at 70% 81%,rgba(70,70,75,.04),transparent 70%),
+    url("./paper/tooth.webp");
+  background-size:24px 24px,24px 24px,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,240px 240px;
+  background-repeat:repeat,repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat}
+/* spiral binding: wire coils through punched holes along the top edge */
+body::before{content:"";display:block;height:34px;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='34'><circle cx='14' cy='24' r='4.2' fill='%232E2B26'/><circle cx='14' cy='24' r='5.6' fill='none' stroke='rgba(40,30,20,.18)' stroke-width='1.4'/><path d='M11.5 25C9 12 12 2 17 1' fill='none' stroke='%23595550' stroke-width='2.6' stroke-linecap='round'/><path d='M11.2 21C10.4 12 12.6 4 16.4 2' fill='none' stroke='%23D9D4CB' stroke-width='.8' stroke-linecap='round'/></svg>") 4px 0/28px 34px repeat-x}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:1000}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- nav: a plain bar that stays at the top */
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+.nav{position:sticky;top:0;z-index:900;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.9rem var(--gutter);padding-left:max(var(--gutter),calc(var(--margin) + 2rem));background:transparent;transition:background-color .2s ease}
+/* stuck: the same paper, grid and tooth as the page, with no rule under it, just a soft fade into the page below */
+html[data-stuck] .nav{background:
+  linear-gradient(var(--grid-c) 1px,transparent 1px) 0 var(--grid-y,0px)/24px 24px,
+  linear-gradient(90deg,var(--grid-c) 1px,transparent 1px) 0 0/24px 24px,
+  url("./paper/tooth.webp") 0 0/240px 240px,var(--page)}
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;opacity:0;transition:opacity .2s ease;
+  background:linear-gradient(var(--page),rgba(250,249,245,0))}
+html[data-stuck] .nav::after{opacity:1}
+.me{font:400 1.45rem/1 var(--mark);text-decoration:none}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(1rem,2.6vw,2.2rem)}
+.nav li a{font:400 1.35rem/1 var(--hand);text-decoration:none;padding:.4rem 0;display:inline-block;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.nav li a:hover,.nav li a[aria-current]{background-size:100% 2px}
+/* Come say hi: the one loud thing in the nav, marker lettering inside a pink hand-drawn loop, as if circled
+   on the page; the loop redraws itself on hover */
+.nav li a.nav-cta{position:relative;display:inline-flex;align-items:center;gap:.35em;padding:.55rem 1.1rem .6rem;
+  font:400 1.3rem/1 var(--mark);background:none;color:var(--ink);rotate:-3deg;transition:rotate .2s ease}
+.cta-loop{position:absolute;inset:-6px -10px -4px -8px;width:calc(100% + 18px);height:calc(100% + 10px);overflow:visible;pointer-events:none}
+.cta-loop path{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.nav li a.nav-cta:hover,.nav li a.nav-cta[aria-current]{background-size:auto;rotate:0deg}
+.nav li a.nav-cta:hover .cta-loop path{animation:cta-draw .55s ease-out}
+@keyframes cta-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.nav li a.nav-cta:focus-visible{outline:3px solid var(--ink);outline-offset:8px;border-radius:8px}
+.cta-arrow{font-family:var(--text);transition:translate .2s ease}
+.nav-cta:hover .cta-arrow{translate:4px 0}
+
+/* ---------------------------------------------------------------- intro */
+/* the hero is the bag's table: the headline at its top left, the bag beside it (sized in the table's --u) */
+.hero{position:relative;padding:clamp(.5rem,2vw,1.5rem) 0 0}
+.hero-text{position:absolute;z-index:6;left:calc(var(--u) * 7);top:calc(var(--band) / 2);translate:0 -50%;width:calc(var(--u) * 63)}
+.hero-name{margin:0;font:400 max(28px,calc(var(--u) * 4))/1.5 var(--script);letter-spacing:0}
+.hero-name span+span{margin-top:.2em}
+.hero-name span{display:block}
+.hero-name span+span{margin-left:.12em;rotate:-1.2deg;transform-origin:0 50%}
+.hero-tag{margin:calc(var(--u) * 1.2) 0 0;font:500 max(17px,calc(var(--u) * 1.55))/1.35 var(--text);color:var(--ink)}
+.hero-role{margin:calc(var(--u) * 2.2) 0 0;font-size:max(15px,calc(var(--u) * 1.4));line-height:1.75;color:var(--ink-2);max-width:none;text-wrap:balance}
+.hero-open{display:flex;align-items:center;gap:.55em;margin:calc(var(--u) * 1.8) 0 0;font-size:max(14px,calc(var(--u) * 1.15));line-height:1.6;font-weight:500;color:var(--ink)}
+.hero-open .cal{flex:none;display:block;width:3.1em;margin-left:2px;overflow:hidden;border:1.5px solid var(--ink);border-radius:5px;background:var(--paper);text-align:center;font-size:.8em;line-height:1;rotate:-5deg;box-shadow:0 2px 0 rgba(27,26,23,.12)}
+.hero-open .cal b{display:block;padding:.3em 0 .22em;background:#D9433B;color:#fff;font:400 1em/1 var(--mark);letter-spacing:.06em;text-transform:uppercase}
+.hero-open .cal span{display:block;padding:.28em 0 .32em;font-weight:700;letter-spacing:.02em}
+/* currently / previously: stickers drawn as what they say (Stickers.tsx). The white cut line and the shadow are
+   filters on the li, so they follow each drawing's outline */
+.stickers{padding:clamp(2rem,4vw,3rem) var(--gutter) 0;padding-left:max(var(--gutter),calc(var(--margin) + 2rem));padding-right:max(var(--gutter),calc(var(--margin) + 2rem))}
+.stickers ul{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(1.5rem,4vw,3.5rem);
+  padding:clamp(.5rem,2vw,1.5rem) 0}
+.stk{--r:-5deg;position:relative;container-type:inline-size;rotate:var(--r);
+  filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 6px 7px rgba(50,34,18,.28));
+  transition:rotate .35s cubic-bezier(.2,.7,.2,1),scale .35s cubic-bezier(.2,.7,.2,1)}
+.stk svg{display:block;width:100%;height:auto;overflow:visible}
+.stk-t{position:absolute;margin:0;display:flex;flex-direction:column;justify-content:center;color:var(--ink);line-height:1.2}
+.stk-l{font:400 6.2cqw/1 var(--mark);letter-spacing:.03em;text-transform:uppercase}
+.stk-t b{font:700 7cqw/1.15 var(--text);letter-spacing:-.01em;text-wrap:balance}
+.stk-w{font-size:5cqw;line-height:1.3;text-wrap:balance}
+/* the cap: the label on the cap's band, the rest on the banner */
+.stk-cap{width:min(100%,19rem)}
+.stk-cap .stk-t{inset:36% 10% 3% 10%;align-items:center;text-align:center}
+.stk-cap .stk-l{position:absolute;top:10%;font-size:5.4cqw}
+.stk-cap .stk-t b{margin-top:22%;font-size:7.4cqw}
+/* the browser: everything in the window, under the bar */
+.stk-browser{--r:3deg;width:min(100%,24rem)}
+.stk-browser .stk-t{left:6.5%;right:8%;top:21%;bottom:15%;gap:.3em}
+.stk-browser .stk-t b{font-size:6.4cqw}.stk-browser .stk-l{font-size:5cqw}.stk-browser .stk-w{font-size:4.4cqw;max-width:78%}
+/* the certificate: inside its border, clear of the seal */
+.stk-cert{--r:-3deg;width:min(100%,21rem)}
+.stk-cert .stk-t{left:10%;right:25%;top:10%;bottom:27%;gap:.25em}
+.stk-cert .stk-t b{font-size:7cqw}.stk-cert .stk-l{font-size:5.4cqw;color:#2a7f3f}.stk-cert .stk-w{font-size:5cqw}
+@media (prefers-reduced-motion:no-preference){.stk:hover{rotate:0deg;scale:1.05}}
+@media (max-width:860px){.stickers ul{grid-template-columns:repeat(2,minmax(0,1fr))}.stk-cert{grid-column:1/-1;width:min(60%,20rem)}}
+@media (max-width:560px){.stickers ul{grid-template-columns:1fr;gap:2rem}.stk-cap{width:min(78%,16rem)}.stk-browser{width:min(100%,21rem)}.stk-cert{width:min(90%,19rem)}}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:calc(var(--u) * 2.8)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.85em 1.4em;border-radius:12px 14px 12px 15px;background:var(--ink);color:var(--paper);text-decoration:none;
+  font:600 max(15px,calc(var(--u) * 1.4))/1 var(--text);box-shadow:0 2px 0 rgba(27,26,23,.25),0 10px 18px -10px rgba(27,26,23,.6);transition:translate .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s}
+.btn span{transition:translate .2s cubic-bezier(.2,.7,.3,1)}
+.btn:hover{translate:0 -2px;box-shadow:0 4px 0 rgba(27,26,23,.25),0 14px 22px -10px rgba(27,26,23,.6)}
+.btn:hover span{translate:4px 0}
+.btn:focus-visible{outline-offset:4px}
+.btn-quiet{font:500 max(15px,calc(var(--u) * 1.35))/1 var(--text);text-decoration:underline 2px var(--pink);text-underline-offset:5px}
+
+/* ---------------------------------------------------------------- shared section heading: marker word with a highlighter swipe */
+.sec-title{margin:0 0 1.6rem;font:400 clamp(1.8rem,3.6vw,2.9rem)/1.5 var(--script)}
+/* highlighter swipe under each line of the heading, so a wrapped heading gets one swipe per line */
+.sec-title>span{background:linear-gradient(transparent 46%,rgba(255,214,120,.65) 46% 72%,transparent 72%) no-repeat;padding:0 .15em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ---------------------------------------------------------------- work: a numbered list written on the page */
+.work{padding:clamp(2rem,5vw,4rem) var(--gutter);padding-left:max(var(--gutter),calc(var(--margin) + 2rem));max-width:1280px}
+/* switching tabs: the new page slides in from the right, as if turned over */
+.nb-turn.turn{animation:page-in .3s cubic-bezier(.2,.7,.3,1);transform-origin:0 0}
+@keyframes page-in{from{opacity:0;translate:22px 0;rotate:.5deg}}
+
+/* chapters */
+.chapter+.chapter{margin-top:clamp(3.5rem,7vw,6rem);padding-top:clamp(2.2rem,4.5vw,3.2rem);border-top:1.5px dashed rgba(27,26,23,.22)}
+.ch-head{margin-bottom:clamp(1.8rem,4vw,3rem)}
+.ch-no{display:block;margin-bottom:.45rem;font:400 1.1rem/1 var(--hand);color:var(--ink-2)}
+.ch-head h3{margin:0;font:400 clamp(1.5rem,2.6vw,2.1rem)/1.5 var(--script)}
+.ch-note{margin:.55rem 0 0;color:var(--ink-2);font-size:1.02rem}
+
+/* the grid: two columns, the second set a little lower, like photos pasted down a spread */
+.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(3rem,6vw,5rem) clamp(2.2rem,4.8vw,4.2rem);align-items:start}
+.pcard{position:relative;display:flex;flex-direction:column;scroll-margin-top:90px;outline:none}
+.pcard:nth-child(even){margin-top:clamp(2.5rem,6vw,5.5rem)}
+
+/* the picture on the wall: screenshot under the opening, the hand-drawn frame on top, hung from a nail on a wire */
+.art{position:relative;outline:none;border-radius:6px}
+.art:focus-visible{outline:3px solid var(--pink);outline-offset:10px}
+.frame{position:relative;margin:2.2rem 0 0;rotate:-1.4deg;transform-origin:50% -1.6rem;
+  transition:rotate .5s cubic-bezier(.3,1.6,.5,1),translate .3s ease}
+.pcard:nth-child(3n+2) .frame{rotate:1.3deg}
+.pcard:nth-child(3n) .frame{rotate:-.6deg}
+.frame-img{position:relative;z-index:2;display:block;width:100%;height:auto;pointer-events:none;
+  filter:drop-shadow(0 1px 0 rgba(30,28,25,.25)) drop-shadow(0 14px 14px rgba(40,38,30,.22))}
+.canvas{position:absolute;z-index:1;overflow:hidden;background:#fff}
+.canvas img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .5s ease}
+.canvas.none{display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#F4F1E8 0 10px,#EEEADF 10px 20px)}
+.p-wait{padding:.4em .8em;background:#fff;font:400 1.15rem/1.15 var(--hand);color:var(--ink-2);text-align:center;rotate:-2deg;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wire{position:absolute;z-index:0;left:0;top:-1.6rem;width:100%;height:calc(1.6rem + 14%);overflow:visible}
+.wire path{fill:none;stroke:rgba(27,26,23,.55);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.nail{position:absolute;z-index:3;left:50%;top:-1.95rem;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d9d4c8,#7d776b 60%,#4b463d);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.pcard:target .frame-img{filter:drop-shadow(0 0 0 #FFD45C) drop-shadow(0 0 10px #FFD45C)}
+/* stickers */
+.sticker{position:absolute;z-index:4;right:-8px;bottom:-12px;display:grid;place-items:center;padding:.5em .85em;border-radius:999px;
+  font:400 1.15rem/1 var(--hand);color:var(--ink);rotate:7deg;box-shadow:0 0 0 3px #fff,0 3px 6px rgba(50,34,18,.3);white-space:nowrap}
+.sticker.s-live{width:66px;height:66px;padding:0;border-radius:0;background:#7FCB8C;color:#123B1C;font:400 1.05rem/1 var(--mark);box-shadow:none;
+  clip-path:polygon(50% 0,59% 13%,74% 5%,76% 21%,92% 21%,86% 36%,100% 45%,88% 56%,96% 71%,80% 74%,78% 90%,63% 85%,50% 100%,37% 85%,22% 90%,20% 74%,4% 71%,12% 56%,0 45%,14% 36%,8% 21%,24% 21%,26% 5%,41% 13%);filter:drop-shadow(0 2px 3px rgba(50,34,18,.35))}
+.sticker.s-case-study{background:#FFE7A3}
+.sticker.s-in-progress{background:#F7C3D2}
+.sticker.s-concept{background:#C9E0F5}
+.pcard:nth-child(even) .sticker{right:auto;left:-8px;rotate:-6deg}
+.peek-hint{display:none}
+
+/* the museum label under each picture */
+.plaque{order:2;display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:baseline;margin:1.3rem 0 0}
+.pc-no{grid-row:span 3;font:400 2.1rem/1 var(--mark);rotate:-5deg;color:var(--ink)}
+.pcard h4{margin:0;font:600 clamp(1.15rem,1.6vw,1.4rem)/1.25 var(--text);letter-spacing:-.01em;text-wrap:balance}
+.pc-kind{margin:.1rem 0 0;font-size:.95rem;color:var(--ink-2)}
+
+.pc-line{margin:.55rem 0 0;font:400 1.2rem/1.25 var(--hand);font-variant-ligatures:none;color:var(--ink)}
+/* a measured result, hung in place of screenshots that aren't ready */
+.stat{display:grid;gap:.5em;margin:0;padding:.5em;text-align:center;font-size:.9rem;line-height:1.25;color:var(--ink-2)}
+.stat-n{font:400 clamp(1.5rem,2.5vw,2.3rem)/1 var(--mark);color:var(--ink);white-space:nowrap}
+.stat-n i{font:600 .8em/1 var(--text);color:var(--pink)}
+.canvas.has-stat{background:#FFF3CF}
+
+/* the story behind the picture */
+.info{margin:1.3rem 0 0}
+.pc-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .7rem;padding:0}
+.tag{padding:.2em .65em;border-radius:99px;font:600 .76rem/1.2 var(--text);letter-spacing:.02em;background:var(--nb-all)}
+.tag.k-ux{background:var(--nb-ux)}.tag.k-code{background:var(--nb-code)}
+.pc-sum{margin:0 0 .8rem;font-size:1.05rem;line-height:1.45}
+.pc-skills{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .4rem;margin:.9rem 0 .7rem;padding:0}
+.pc-skills li{padding:.14em .55em;border:1.3px solid rgba(27,26,23,.38);border-radius:7px 9px 6px 10px;font-size:.8rem;line-height:1.3}
+.pc-role,.pc-hi{margin:0 0 .45rem;font-size:.9rem;line-height:1.4;color:var(--ink-2)}
+.lbl{margin-right:.2em;font:400 1.05rem/1 var(--hand);color:var(--ink)}
+.pc-out{position:relative;margin:1.5rem 0 0;padding:.55rem .8rem;background:rgba(255,214,120,.38);border-left:3px solid #E8B64A;font-weight:600;font-size:.95rem;line-height:1.4}
+.pc-out .note{position:absolute;left:.5rem;top:-1.2rem;font:400 1.1rem/1 var(--hand);font-weight:400;rotate:-3deg}
+.pc-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.4rem;margin:1rem 0 0}
+.pc-soon{font:400 1.1rem/1 var(--hand);color:var(--ink-2)}
+
+/* with a mouse: the story is pinned over the picture as an index card, revealed on hover or keyboard focus */
+@media (hover:hover) and (pointer:fine){
+  .art{cursor:default}
+  .info{position:absolute;z-index:6;left:-4%;right:-4%;top:6%;margin:0;padding:1.1rem 1.2rem 1.2rem;
+    background:#FFFDF7;border-radius:3px;box-shadow:0 1px 2px rgba(40,38,30,.2),0 22px 34px -16px rgba(40,38,30,.45);
+    background-image:linear-gradient(transparent 1.55rem,rgba(84,132,186,.22) 1.55rem 1.62rem,transparent 1.62rem);
+    opacity:0;visibility:hidden;translate:0 14px;rotate:1.2deg;
+    transition:opacity .22s ease,translate .3s cubic-bezier(.2,.8,.3,1),rotate .3s ease,visibility 0s .3s}
+  .info::before{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff9bb9,#E2457A 55%,#a42656);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+  .art:hover .info,.art:is(:focus-visible,:has(:focus-visible)) .info{opacity:1;visibility:visible;translate:0 0;rotate:-.4deg;transition-delay:0s}
+  .art:hover .frame,.art:is(:focus-visible,:has(:focus-visible)) .frame{rotate:0deg}
+  .art:hover .canvas img,.art:is(:focus-visible,:has(:focus-visible)) .canvas img{scale:1.04}
+  .art.shut .info{opacity:0!important;visibility:hidden!important}
+  .info .pc-tags{margin-bottom:.8rem}
+  .info .pc-sum{font-size:.98rem}
+  .peek-hint{display:block;position:absolute;z-index:5;left:50%;bottom:-.2rem;translate:-50% 0;padding:.2em .7em;background:#fff;border-radius:99px;
+    font:400 1rem/1.2 var(--hand);color:var(--ink-2);white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.14);opacity:.95;transition:opacity .2s}
+  .art:hover .peek-hint,.art:is(:focus-visible,:has(:focus-visible)) .peek-hint{opacity:0}
+}
+/* links: a hand-drawn underline that redraws itself on hover and focus */
+.ink{position:relative;display:inline-block;padding-bottom:5px;font-weight:600;text-decoration:none}
+.ink-line{position:absolute;left:-2px;bottom:-3px;width:calc(100% + 4px);height:8px;overflow:visible;pointer-events:none}
+.ink-line path{fill:none;stroke:var(--pink);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.ink:hover .ink-line path,.ink:focus-visible .ink-line path{animation:ink-draw .4s ease-out}
+@keyframes ink-draw{from{stroke-dashoffset:1}}
+@media (max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.pcard:nth-child(even){margin-top:0}}
+.hs-intro{margin:-.6rem 0 0;color:var(--ink-2);font-size:1.02rem;max-width:30ch}
+.hs-hint{display:none}
+.hs:not(.is-wide) .nb-tabs{margin-top:clamp(1.4rem,4vw,2.2rem)}
+
+/* wide screens: pinned under the nav, title and tabs on the left, the projects sliding past on the right.
+   The tabs become dividers sticking out from the page's left edge. */
+.work:has(.is-wide){max-width:none;padding-right:0;padding-bottom:0}
+.is-wide .hs-pin{--cw:min(clamp(320px,35vw,580px),calc((100svh - var(--nav-h,76px)) * .66));
+  position:sticky;top:var(--nav-h,76px);height:calc(100svh - var(--nav-h,76px));box-sizing:border-box;padding:clamp(1rem,3vh,2.2rem) 0}
+.is-wide .notebook{display:flex;align-items:stretch;height:100%;margin:0}
+.is-wide .hs-side{flex:none;display:flex;flex-direction:column;width:clamp(250px,24vw,350px);padding:clamp(.5rem,3vh,2rem) 0 0}
+.is-wide .sec-title{margin-bottom:1.4rem}
+.is-wide .hs-hint{display:flex;align-items:center;gap:.7rem;margin:1.4rem 0 0;font:400 1.1rem/1 var(--hand);color:var(--ink-2)}
+.hs-bar{position:relative;width:96px;height:3px;border-radius:2px;background:rgba(27,26,23,.14);overflow:hidden}
+.hs-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.is-wide .nb-tabs{flex-direction:column;align-items:flex-end;gap:6px;margin-top:auto;margin-bottom:clamp(1.2rem,6vh,3.5rem);padding:0}
+.is-wide .nb-tab{margin:0 -8px 0 0;padding:.85rem 1.5rem .85rem 1.1rem;translate:9px 0;
+  border-radius:15px 0 0 12px / 12px 0 0 16px;box-shadow:inset -8px 0 8px -8px rgba(40,40,30,.32),-1px 0 2px rgba(40,40,30,.1)}
+.is-wide .nb-tab:nth-child(2){border-radius:12px 0 0 16px / 16px 0 0 12px}
+.is-wide .nb-tab:nth-child(3){border-radius:16px 0 0 12px / 11px 0 0 15px}
+.is-wide .nb-tab:hover{translate:4px 0}
+.is-wide .nb-tab[aria-selected="true"]{translate:0 0;box-shadow:-2px 0 4px rgba(40,40,30,.12)}
+.is-wide .nb-page{flex:1;min-width:0;display:flex;padding:0;border-top:0;border-left:12px solid var(--nb);border-radius:4px 0 0 5px}
+.nb-page{--wall:color-mix(in srgb,var(--nb) 42%,#fff);background:var(--wall);transition:background-color .4s ease}
+/* a painted wall in the open tab's colour, with a skirting board along the floor */
+.is-wide .nb-page{--board:clamp(34px,6vh,58px);background:linear-gradient(var(--paper),var(--paper)) 0 100%/100% var(--board) no-repeat,
+  linear-gradient(rgba(27,26,23,.5),rgba(27,26,23,.5)) 0 calc(100% - var(--board))/100% 1.5px no-repeat,
+  linear-gradient(rgba(27,26,23,.22),rgba(27,26,23,.22)) 0 calc(100% - var(--board) + 9px)/100% 1px no-repeat,var(--wall);padding-bottom:var(--board)}
+.is-wide .hs-view{display:flex;align-items:center;width:100%;overflow:hidden}
+.is-wide .nb-turn{display:flex;align-items:center;gap:clamp(3rem,5vw,4.5rem);padding:0 clamp(2.5rem,5vw,4.5rem);will-change:transform}
+.is-wide .chapter{flex:none;display:flex;align-items:center;gap:clamp(3rem,5vw,4.5rem)}
+.is-wide .chapter+.chapter{margin:0;padding:0 0 0 clamp(3rem,5vw,4.5rem);border-top:0;border-left:1.5px dashed rgba(27,26,23,.22);align-self:stretch}
+.is-wide .ch-head{flex:none;width:clamp(210px,17vw,270px);margin:0}
+.is-wide .pgrid{display:flex;align-items:flex-start;gap:clamp(2.6rem,4.2vw,4rem)}
+.is-wide .pcard{flex:none;width:var(--cw)}
+.is-wide .pcard:nth-child(even){margin-top:clamp(1.2rem,4vh,2.8rem)}
+@media (max-height:820px){.is-wide .info .pc-role,.is-wide .info .pc-hi{display:none}}
+
+/* ---------------------------------------------------------------- about: the bag */
+.bag-wrap{--u:min(calc((100vw - 24px) / 112),16.8px);
+  /* the hero band fills the screen below the nav, leaving just the top of Selected work showing */
+  --band:clamp(calc(var(--u) * 42),calc(100svh - 232px),calc(var(--u) * 64));position:relative;width:calc(var(--u) * 112);margin:0 auto}
+.bag-ctl{position:relative;z-index:800;display:flex;justify-content:flex-end;gap:1.4rem;padding:.3rem calc(var(--u) * 3) 0}
+.bag-wrap.packed .bag-ctl{position:absolute;right:0;top:calc(var(--band) - 2.6rem)}
+.bag-ctl button{font:400 1.3rem/1 var(--hand);padding:.45rem 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);cursor:pointer}
+.bag-ctl button:hover:not(:disabled){border-bottom-color:var(--pink)}
+.bag-ctl button:disabled{opacity:.4;cursor:default}
+
+/* ---------------------------------------------------------------- contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:2rem clamp(2rem,6vw,6rem);min-height:calc(100svh - 140px);
+  padding:clamp(3rem,7vw,6rem) max(var(--gutter),6vw);padding-left:max(var(--gutter),calc(var(--margin) + 2rem));border-top:1.5px dashed rgba(27,26,23,.25)}
+.c-bag{width:clamp(220px,27vw,420px);mix-blend-mode:multiply;rotate:3deg}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr);min-height:0}.c-bag{width:min(68vw,320px);justify-self:center}}
+.c-open{margin:0 0 1rem;font:400 1.4rem/1.3 var(--hand);color:var(--ink-2)}
+.c-mail{font:400 clamp(1.45rem,4.5vw,3.4rem)/1.15 var(--mark);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.c-links{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:1.6rem}
+.c-links a{font:400 1.4rem/1 var(--hand);text-underline-offset:4px}
+.foot{display:flex;justify-content:space-between;gap:1rem;padding:1.4rem var(--gutter);padding-left:max(var(--gutter),calc(var(--margin) + 2rem));border-top:1.5px solid rgba(27,26,23,.14);font:400 1.1rem/1 var(--hand);color:var(--ink-2)}
+.foot a{color:inherit}
+
+/* ---------------------------------------------------------------- the table */
+/* the whole bag fits one screen below the nav. Everything is sized in --u: a 112th of the page's width,
+   or less when the screen is short, so the layout (112u wide, 60u tall) always fits */
+.table{position:relative;width:100%;height:calc(var(--band) + var(--u) * 55);overflow:hidden}
+.table.packed{height:var(--band)}
+.table.unpacking{transition:height .75s cubic-bezier(.3,.7,.3,1)}
+.piece{position:absolute;rotate:var(--r);transform-origin:50% 50%;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;
+  transition:rotate .35s cubic-bezier(.3,1.4,.5,1),translate .25s,scale .25s,filter .25s,box-shadow .25s}
+/* on hover only what's drawn moves, never the box under the pointer: a moving box slips out from under it and flickers */
+.piece:not(.item):not(.purse):hover>.fly{translate:0 -3px}
+.piece>.fly,.item img,.purse img{transition:translate .3s cubic-bezier(.2,.7,.3,1),rotate .4s cubic-bezier(.2,.7,.3,1)}
+.purse:hover img{translate:0 -3px}
+.piece.held{cursor:grabbing;scale:1.04;rotate:calc(var(--r) * .4);transition:rotate .2s,scale .2s,filter .2s,box-shadow .2s}
+.piece:focus-visible{outline:2.5px dashed var(--ink);outline-offset:8px}
+.tidying .piece{transition:left .6s cubic-bezier(.3,1,.4,1),top .6s cubic-bezier(.3,1,.4,1),rotate .6s}
+
+/* paper bits are taped into the page */
+.fly{position:relative}  /* what GSAP moves; the piece around it keeps its tilt */
+.strip,.index,.biz>.fly{box-shadow:0 1px 1px rgba(50,34,18,.16),0 6px 12px -6px rgba(50,34,18,.38)}
+.strip.held,.index.held,.biz.held>.fly{box-shadow:0 2px 2px rgba(50,34,18,.1),0 30px 40px -12px rgba(50,34,18,.4)}
+/* drawings are drawn on the page: the paper shows through them; picked up, they lift with a soft shadow */
+.piece.cut{mix-blend-mode:multiply}
+.cut.held img{filter:drop-shadow(0 18px 18px rgba(50,34,18,.22))}
+
+/* the title, on a taped strip of paper */
+.strip{background:var(--paper);padding:calc(var(--u) * .9) calc(var(--u) * 1.8) calc(var(--u) * 1)}
+.tape{position:absolute;width:86px;height:28px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.t1{left:-26px;top:-8px;rotate:-38deg}.t2{right:-24px;bottom:-6px;rotate:-30deg}
+.title{margin:0;font:400 calc(var(--u) * 4.2)/.95 var(--mark);display:flex;flex-wrap:wrap;column-gap:.3em;white-space:nowrap}
+.wd{white-space:nowrap}
+.lt{display:inline-block;rotate:var(--r);transform-origin:50% 80%}
+.strip:hover .lt{animation:bob .5s ease-out backwards;animation-delay:calc(var(--i) * 28ms)}
+@keyframes bob{40%{translate:0 -.08em}}
+
+/* the index card */
+.index{--lh:calc(var(--u) * 1.85);width:calc(var(--u) * 22);background:var(--paper);padding:calc(var(--u) * 1.1) calc(var(--u) * 1.2) calc(var(--u) * .9);font-size:max(12px,calc(var(--u) * 1.02));
+  background-image:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),#CCD9EA calc(var(--lh) - 1px) var(--lh));background-position:0 calc(var(--u) * 1.1 + var(--lh) * .25)}
+.index p{margin:0;line-height:var(--lh)}
+.index p+p{font-family:var(--hand);font-size:1.12em}
+
+/* the purse */
+.purse{width:calc(var(--u) * 36.5)}
+.purse img{width:100%;transform-origin:50% 92%}  /* stands on the table: it rocks on its base */
+.purse img.swing{animation:swing 1.8s cubic-bezier(.3,.6,.4,1)}
+@keyframes swing{0%{rotate:0deg}14%{rotate:2.6deg}32%{rotate:-2deg}50%{rotate:1.2deg}68%{rotate:-.6deg}84%{rotate:.25deg}100%{rotate:0deg}}
+
+/* items: drawings once they arrive; until then a marked, empty place on the cloth */
+.cut:not(.purse){width:calc(var(--u) * 13 * var(--s,1))}
+.cut:not(.purse)>.fly{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.cut:not(.purse) img{width:100%}
+.cap{font:400 max(12px,calc(var(--u) * 1.1))/1 var(--hand);white-space:nowrap}
+.empty>.fly{display:contents}
+.empty{width:clamp(130px,12.5vw,210px);aspect-ratio:1;border:1.5px dashed var(--line);border-radius:20px;padding:.8rem 1rem;display:flex;flex-direction:column;justify-content:space-between;cursor:grab}
+.empty:hover{background:rgba(255,253,248,.5)}
+.no,.wait{font:400 1.05rem/1 var(--hand);color:var(--ink-2)}
+
+/* the business card: how to reach me */
+.biz{width:calc(var(--u) * 19);font-size:max(11px,calc(var(--u) * .86))}
+.biz>.fly{aspect-ratio:1.75;background:var(--paper);padding:calc(var(--u) * .9) calc(var(--u) * 1);display:flex;flex-direction:column;gap:.15em}
+.biz b{font:400 1.85em/1 var(--mark);margin-bottom:.2em}
+.biz-open{color:var(--ink-2);font-size:.88em;line-height:1.3;margin-top:.2em}
+.biz-links{margin-top:auto;display:flex;flex-direction:column;gap:.1em;font:400 1.17em/1.25 var(--hand)}
+.biz a{text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer}
+
+/* ---------------------------------------------------------------- packed, unpacking, unpacked */
+/* packed: only the bag (and the intro) are on the page; everything else is inside it */
+.table.packed .item,.table.packed .biz{visibility:hidden;opacity:0}
+.table.packed .purse{cursor:pointer}
+.table:is(.unpacking,.packing) :is(.item,.biz){mix-blend-mode:normal;z-index:7}
+.table.unpacking .piece,.table.packing .piece{pointer-events:none}
+.table.unpacking .fly,.table.packing .fly{will-change:transform}
+.table:not(.open) .tip{display:none}
+
+/* the note beside the bag: a handwritten line and an arrow that draws itself */
+.hint{position:absolute;left:calc(var(--u) * 80);top:calc(var(--band) / 2 + var(--u) * 19.4);z-index:5;display:flex;align-items:flex-end;gap:.35em;
+  padding:0;border:0;background:none;color:var(--ink-2);cursor:pointer;font:400 max(17px,calc(var(--u) * 1.75))/1.3 var(--script);rotate:-4deg}
+.hint svg{width:1.5em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.hint{color:var(--ink);-webkit-text-stroke:.3px currentColor}
+.hint:hover{color:var(--ink)}
+.hint:hover span{text-decoration:underline 1.5px var(--pink);text-underline-offset:4px}
+@keyframes draw{0%{stroke-dashoffset:1}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes draw-head{0%,30%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:calc(var(--u) * -.4) 0}}
+
+/* unpacked: each thing lifts and turns a little under the pointer, with a handwritten note */
+.table.open .item{cursor:pointer}
+.table.open .item:hover,.table.open .item:focus-visible{z-index:900 !important}
+.table.open .item:is(:hover,:focus-visible,.on) :is(img,.booth){translate:0 -7px;scale:1.07;rotate:var(--hr,1.5deg)}
+.item :is(img,.booth){transition:translate .45s cubic-bezier(.3,1.7,.5,1),scale .45s cubic-bezier(.3,1.7,.5,1),rotate .5s cubic-bezier(.3,1.7,.5,1)}
+.table .item{transition:rotate .35s,translate .25s,scale .25s,opacity .25s}
+.table.noted .item:not(.on),.table.noted .biz{opacity:.3}
+/* the note: handwriting on the page, and a curved arrow that draws itself over to the thing */
+.note-ink{position:absolute;inset:0;z-index:950;pointer-events:none}
+.note-ink p{position:absolute;margin:0;width:max-content;max-width:min(14.5rem,52vw);font:400 max(1.02rem,calc(var(--u,12px) * 1.4))/1.65 var(--script);font-variant-ligatures:none;color:var(--ink);text-align:center;text-wrap:balance;rotate:-2.5deg;
+  animation:note-in .35s cubic-bezier(.2,.7,.3,1) backwards;text-shadow:0 0 6px var(--page),0 0 6px var(--page),0 0 10px var(--page),0 0 14px var(--page)}
+@keyframes note-in{from{opacity:0;translate:0 6px;rotate:-5deg}}
+.note-ink svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--pink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.note-ink path{stroke-dasharray:1;animation:ink-in .42s cubic-bezier(.5,0,.3,1) .1s backwards}
+.note-ink path+path{animation-duration:.16s;animation-delay:.46s}
+@keyframes ink-in{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+/* an empty photo strip, until there are photos for it */
+.booth{display:flex;flex-direction:column;gap:6%;width:100%;aspect-ratio:1/2.55;padding:9%;background:#fff;box-shadow:0 1px 2px rgba(50,34,18,.35),0 5px 8px -5px rgba(50,34,18,.4)}
+.booth i{flex:1;display:grid;place-items:center;border:1.5px dashed rgba(27,26,23,.5);background:#EFEBE2;font:400 max(11px,calc(var(--u) * .95))/1 var(--hand)}
+.bag-ctl .pack{padding:.6rem 1.2rem .65rem;border:2px solid var(--ink);border-radius:14px 10px 15px 9px/10px 15px 9px 14px;background:var(--paper);font-family:var(--mark);font-size:1.15rem;rotate:-1.5deg;transition:rotate .25s,translate .25s}
+.bag-ctl .pack:hover:not(:disabled){border-color:var(--ink);rotate:1deg;translate:0 -2px}
+/* waiting: the bag sways a little, as if someone just put it down */
+.table.packed .purse img{animation:sway 4.6s ease-in-out infinite}
+.table.packed .purse img.swing{animation:swing 1.8s cubic-bezier(.3,.6,.4,1),sway 4.6s ease-in-out 1.8s infinite}
+@keyframes sway{0%,100%{rotate:0deg}22%{rotate:1.5deg}50%{rotate:-.2deg}76%{rotate:-1.6deg}}
+.tip{position:absolute;left:50%;bottom:100%;translate:-50% 4px;margin-bottom:.4rem;padding:.25rem .6rem .3rem;background:var(--paper);
+  font:400 max(13px,calc(var(--u) * 1.05))/1.15 var(--hand);white-space:nowrap;box-shadow:0 1px 1px rgba(50,34,18,.16),0 6px 10px -6px rgba(50,34,18,.4);
+  border-bottom:2px solid var(--pink);opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;rotate:calc(var(--r) * -1)}
+.tip.below{bottom:auto;top:100%;margin:.4rem 0 0}
+.item:hover .tip,.item:focus-visible .tip,.biz:is(:hover,:focus-within) .tip{opacity:1;translate:-50% 0}
+
+
+/* ---------------------------------------------------------------- what each thing does on hover or focus (or a tap on phones) */
+.fx{position:absolute;pointer-events:none}
+/* lines drawn in pen: they draw themselves in */
+svg.fx{overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+svg.fx path{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;transition:stroke-dashoffset .45s cubic-bezier(.4,0,.2,1) var(--d,0ms),fill-opacity .3s var(--d,0ms)}
+.item:is(:hover,:focus-visible,.on) svg.fx path{stroke-dashoffset:0;fill-opacity:1}
+svg.fx.sparkle{right:-12%;top:-8%;width:42%;stroke:var(--pink);fill:rgba(217,87,127,.12)}
+svg.fx.waves{right:-20%;top:4%;width:26%}
+/* keys jingle */
+.fx-jingle:is(:hover,:focus-visible,.on) img{animation:jingle .55s ease-out}
+@keyframes jingle{20%{rotate:-7deg}45%{rotate:6deg}70%{rotate:-2.5deg}100%{rotate:var(--hr,1.5deg)}}
+/* light: a reflection across the lenses, a camera flash. They need to lighten, so these two stop multiplying while lit */
+.glint,.flash{left:0;top:0;width:100%;opacity:0}
+.glint{-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.85) 42%,rgba(255,255,255,.25) 48%,transparent 56%) 140% 0/260% 100% no-repeat}
+.flash{background:radial-gradient(circle at 62% 34%,#fff 0,rgba(255,255,255,.9) 12%,rgba(255,255,255,0) 55%)}
+.table.open .piece.cut:is(.fx-glint,.fx-flash):is(:hover,:focus-visible,.on){mix-blend-mode:normal}
+.item:is(:hover,:focus-visible,.on) .glint{opacity:1;animation:glint 1.1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes glint{from{background-position:140% 0}to{background-position:-40% 0}}
+.item:is(:hover,:focus-visible,.on) .flash{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+
+/* the strawberry charm on the bag: its own little hotspot */
+.charm{position:absolute;z-index:2;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.charm:focus-visible{outline-offset:2px}
+
+/* the business card lifts and straightens */
+.table.open .biz:is(:hover,:focus-within)>.fly{translate:0 -5px;rotate:calc(var(--r) * -1);box-shadow:0 2px 2px rgba(50,34,18,.1),0 18px 26px -10px rgba(50,34,18,.42)}
+.biz .tip{rotate:none}
+
+/* ---------------------------------------------------------------- shortcuts to the work */
+.bag-ctl{align-items:center}
+.bag-ctl .all-work{font:400 1.3rem/1 var(--hand);padding:.45rem 0;text-decoration:none;border-bottom:2px solid var(--pink)}
+.hero{position:relative}
+.work-tab{position:absolute;right:var(--gutter);top:clamp(1rem,2.5vw,1.8rem);z-index:5;display:inline-block;padding:.65rem 1.1rem .7rem;background:var(--paper);rotate:2deg;
+  font:400 clamp(1.2rem,1.6vw,1.45rem)/1 var(--hand);text-decoration:none;box-shadow:0 1px 1px rgba(50,34,18,.16),0 8px 14px -8px rgba(50,34,18,.42);transition:translate .25s cubic-bezier(.2,.7,.3,1),rotate .25s}
+.work-tab::before{content:"";position:absolute;left:50%;top:-11px;width:64px;height:22px;translate:-50% 0;rotate:-4deg;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.work-tab span{display:inline-block;transition:translate .25s cubic-bezier(.2,.7,.3,1)}
+.work-tab:hover{translate:0 -2px;rotate:0deg}
+.work-tab:hover span{translate:4px 0}
+.work[tabindex],.contact[tabindex]{outline:none}
+.s-built{background:rgba(160,196,232,.5)}
+
+/* tablets: the table is small, so the controls sit above it; the card's type has a floor, so it drops the line
+   the hero and Contact already say (open to...) to stay clear of the makeup */
+@media (min-width:761px) and (max-width:1366px){
+  .biz-open{display:none}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .biz{font-size:max(9.5px,calc(var(--u) * .86))}
+}
+
+/* ---------------------------------------------------------------- phones: a long table to scroll down */
+@media (max-width:760px){
+  .nb-tabs{gap:clamp(2px,1vw,4px);padding-left:clamp(0px,1vw,.3rem)}
+  .nb-tab{padding:.6rem clamp(.5rem,2.6vw,.8rem) 1.05rem;font-size:clamp(.8rem,3.7vw,1rem);white-space:nowrap}
+  .nb-count{display:none}
+  .nb-tab .tl{display:none}.nb-tab .ts{display:inline}
+  .nb-page{padding:1.4rem 1rem 2rem}
+  :root{--margin:18px}
+  html{scroll-padding-top:96px}
+  .nav{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.7rem var(--gutter);padding-left:calc(var(--margin) + .8rem)}
+  .nav ul{width:100%;justify-content:space-between}
+  .nav li a{font-size:1.25rem}
+  .nav li a.nav-cta{padding:.4rem .7rem .45rem;font-size:clamp(1rem,3.8vw,1.15rem);margin-right:8px;white-space:nowrap}
+  .nav li a{font-size:clamp(1.05rem,4vw,1.25rem)}
+  .cta-arrow{display:none}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .pcard:nth-child(even){margin-top:0}
+  .bag-wrap{width:auto}
+  .bag-wrap.packed .bag-ctl{position:relative;top:auto}
+  .hero-text{position:static;translate:none;width:auto;padding:1.4rem var(--gutter) .6rem;padding-left:max(var(--gutter),calc(var(--margin) + 1rem))}
+  .hero-name{font-size:clamp(1.9rem,9vw,2.6rem);line-height:1.55}
+  .hero-name span+span{rotate:none;margin-left:0}
+  .hero-tag{font-size:1.12rem;margin-top:.8rem}
+  .hero-role{font-size:1rem;margin-top:1rem}
+  .hero-open{font-size:.92rem;margin-top:1rem}
+  .hero-cta{margin-top:1.6rem}
+  .table{height:388vw}
+  .piece{touch-action:auto;cursor:default}
+  .piece:hover>.fly,.purse:hover img{translate:none}
+  .title{font-size:clamp(2.1rem,11.5vw,3.4rem);flex-wrap:wrap;white-space:normal}
+  .strip{max-width:88vw;padding:.8rem 1.4rem}
+  .index{width:82vw;--lh:28px;font-size:1.05rem;padding:1.4rem 1.5rem 1.2rem}
+  .purse{width:88vw}
+  .empty{width:40vw}
+  .cut:not(.purse){width:calc(28vw * var(--sp,var(--s,1)))}
+  .biz{width:72vw;font-size:.92rem}
+  .biz>.fly{padding:1.1rem 1.2rem}
+  .cap{font-size:1rem}
+  .bag-ctl{padding:.2rem var(--gutter) .4rem}
+  .table.packed{height:108vw}
+  .hint{left:30vw;top:97vw;font-size:1.3rem}
+  .booth i{font-size:.8rem}
+  .tip{display:none}
+  .work-tab{position:static;margin:1.6rem 0 0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .nav,.nav::after,.nav li a,.nav li a.nav-cta,.cta-arrow{transition:none}
+  .nav li a.nav-cta:hover .cta-loop path{animation:none}
+  .piece,.piece.held,.tidying .piece{transition:none}
+  .table .purse img,.table .purse img.swing,.strip:hover .lt,.note-ink p,.note-ink path{animation:none!important}
+  .piece:hover>.fly,.purse:hover img{translate:none}
+  .nb-tab{transition:none}
+  .btn,.btn span,.frame,.canvas img,.info,.peek-hint{transition:none}
+  .nb-turn.turn,.ink:hover .ink-line path,.ink:focus-visible .ink-line path{animation:none}
+  .art:hover .canvas img,.art:is(:focus-visible,:has(:focus-visible)) .canvas img{scale:none}
+  .info{translate:none!important}
+  .table.unpacking{transition:none}
+  .table.open .item:hover img,.table.open .item:focus-visible img,.piece:hover>.fly,.purse:hover img{translate:none}
+  .tip{transition:none}
+  svg.fx path,.work-tab,.work-tab span{transition:none}
+  .item:is(:hover,:focus-visible,.on) .glint,.item:is(:hover,:focus-visible,.on) .flash,.fx-jingle:is(:hover,:focus-visible,.on) img{animation:none}
+  .item:is(:hover,:focus-visible,.on) .glint{background-position:50% 0;opacity:.6}
+  .table.open .item:is(:hover,:focus-visible,.on) :is(img,.booth){translate:none;scale:none;rotate:none;transition:none}
+  .table.open .biz:is(:hover,:focus-within)>.fly{translate:none}
+}
+
+/* touch screens: no hover, so the story sits under each picture, after its label */
+@media not ((hover:hover) and (pointer:fine)){
+  .art{display:contents}
+  .frame{order:0}.plaque{order:1}.info{order:2}
+  .pc-line{display:none}  /* the full story is already open below */
+}
+
+.art.opens,.art.opens .frame{cursor:pointer}
+.pcard h4 a{text-decoration:underline 2px var(--pink);text-underline-offset:4px}
