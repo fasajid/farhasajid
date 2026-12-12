@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import ReadingRail from './ReadingRail'
 import { person } from './content/site'
 
 /* The Ascend case study. Every word and picture comes from Farha's own case study
@@ -60,7 +61,7 @@ export default function Ascend() {
       </header>
 
       <main id="main" className="cs">
-        <header className="cs-hero">
+        <header className="cs-hero" id="overview">
           <div>
             <a className="cs-back" href={`${HOME}#project-ascend`}><span aria-hidden="true">←</span> back to the wall</a>
             <h1>Ascend</h1>
@@ -86,7 +87,7 @@ export default function Ascend() {
           <p>Task completion across Ascend’s core user flows, after two rounds of moderated usability testing.</p>
         </section>
 
-        <section className="cs-sec">
+        <section className="cs-sec" id="problem">
           <h2 className="sec-title"><span>The problem</span></h2>
           <div className="cs-col">
             <p className="cs-big">College guidance is everywhere, but rarely in one place.</p>
@@ -94,7 +95,7 @@ export default function Ascend() {
           </div>
         </section>
 
-        <section className="cs-sec">
+        <section className="cs-sec" id="learned">
           <h2 className="sec-title"><span>What I learned</span></h2>
           <div className="cs-col">
             <p>I interviewed five first-generation high school seniors from immigrant families. I assumed lack of family support would be the biggest challenge. Instead, students described supportive families who sometimes lacked experience with the U.S. college system.</p>
@@ -115,7 +116,7 @@ export default function Ascend() {
 
         <section className="cs-hmw"><p>How might we turn an overwhelming college process into <mark>clear, manageable next steps</mark> for first-generation students?</p></section>
 
-        <section className="cs-sec">
+        <section className="cs-sec" id="plan">
           <h2 className="sec-title"><span>From insight to plan</span></h2>
           <div className="cs-col"><p>Students didn’t necessarily need more information. They needed help understanding what mattered, what applied to them, and what to do next. So each frustration got an answer.</p></div>
           <ul className="answers">{ANSWERS.map(([a, b, c]) => <li key={a}><s>{a}</s><strong>{b}</strong><span>{c}</span></li>)}</ul>
@@ -130,7 +131,7 @@ export default function Ascend() {
           <Plate cls="wide" src="flow" w={1918} h={820} cap="The user flow, from personalization to a college decision" alt="User flow task map: a student opens the app, answers questions, lands on the home page, searches and saves colleges, explores financial aid, checks tasks and deadlines, and accepts an offer." />
         </section>
 
-        <section className="cs-sec">
+        <section className="cs-sec" id="sketches">
           <h2 className="sec-title"><span>Sketches first</span></h2>
           <div className="cs-col"><p>I explored several layouts on paper, starring the elements that best supported clarity, organization, and easy navigation. Then I moved into digital wireframes and connected them into a low-fidelity prototype to test the core journey.</p></div>
           <div className="sketches">
@@ -152,7 +153,7 @@ export default function Ascend() {
           ))}
         </section>
 
-        <section className="cs-sec">
+        <section className="cs-sec" id="system">
           <h2 className="sec-title"><span>An accessible design system</span></h2>
           <div className="cs-col">
             <p>Deep navy establishes trust and structure, while orange, yellow, cream, and light blue add warmth. Charis SIL gives the brand a welcoming personality; Roboto keeps the interface readable.</p>
@@ -165,14 +166,14 @@ export default function Ascend() {
           <Plate src="system" w={1790} h={1696} cap="Logo, color, type, buttons, icons, and navigation" alt="Ascend’s design system sheet: logos, a six-color palette of navy, red, orange, yellow, cream and light blue, typography, buttons, icons, and navigation bars." />
         </section>
 
-        <section className="cs-sec cs-final">
+        <section className="cs-sec cs-final" id="final">
           <h2 className="sec-title"><span>The final design</span></h2>
           <ul className="reel" tabIndex={0} aria-label="Final screens, scroll sideways">{FINAL.map(([s, t]) => <li key={s}><Phone src={s} alt={`${t} screen`} {...(s === 'saved' ? { w: 804, h: 1748 } : {})} /><span>{t}</span></li>)}</ul>
           <blockquote><p>“I like how it gives me options before I can even think about what to do next.”</p><cite>Usability test participant</cite></blockquote>
           <p className="cs-center"><a className="btn" href={PROTOTYPE} target="_blank" rel="noopener">Try the prototype <span aria-hidden="true">↗</span><span className="sr-only"> (Figma, opens in a new tab)</span></a></p>
         </section>
 
-        <section className="cs-sec">
+        <section className="cs-sec" id="looking-back">
           <h2 className="sec-title"><span>Looking back</span></h2>
           <div className="back">
             <div><h3>What I learned</h3><p>To design around what people need rather than simply adding more features, to challenge my own assumptions, and to let user feedback shape the final experience.</p></div>
@@ -180,6 +181,8 @@ export default function Ascend() {
             <div><h3>What I’d do next</h3><p>Test with a broader group of first-generation students, expand college comparisons and personalized aid guidance, and continue accessibility testing.</p></div>
           </div>
         </section>
+
+        <ReadingRail sections={[['overview', 'Overview'], ['problem', 'The problem'], ['learned', 'What I learned'], ['plan', 'Insight to plan'], ['sketches', 'Sketches'], ['testing', 'What testing changed'], ['system', 'Design system'], ['final', 'Final design'], ['looking-back', 'Looking back']]} />
 
         <nav className="cs-end" aria-label="More">
           <a href={`${HOME}#project-ascend`}><span aria-hidden="true">←</span> Back to the wall</a>
